@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tier Ladder">
+<meta name="theme-color" content="#8B5A2B">
+<meta name="description" content="Tiered spinning study and logging tool for Huff n' Lots of Puff and Huff n' More Puff. Not real-money gambling.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%238B5A2B'%2F%3E%3Cpath%20d%3D'M6%2016L16%206l10%2010v11H6z'%20fill%3D'%23F2D27A'%2F%3E%3C%2Fsvg%3E">
+<title>Huff N' Puff Tier Ladder Study</title>
+<style>
+/* Huff N' Puff Tier Ladder — original warm palette, CSS wood grain, light & dark */
+:root{
+  --amber:#E39B2B; --amber-d:#B8741A; --terra:#B5502F; --terra-d:#8C3A20;
+  --green:#1F4D3A; --green-2:#2E6B4F; --gold:#D4A437; --gold-l:#F2D27A;
+  --bg:#F6ECD9; --surface:#FFF9EE; --surface-2:#F1E2C6; --ink:#2B1D12; --ink-2:#5A4633;
+  --muted:#7A6650; --line:#D9C4A0; --ok:#2E7D4F; --warn:#C98A12; --bad:#B3372A;
+  --wood1:#A9703D; --wood2:#8B5A2B;
+  --shadow:0 2px 8px rgba(70,40,10,.14);
+  --r:16px;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+  color-scheme: light;
+}
+html[data-theme="dark"]{
+  --bg:#1B1510; --surface:#261D15; --surface-2:#33271B; --ink:#F6EAD6; --ink-2:#D9C6AA;
+  --muted:#B39C80; --line:#4A3928; --ok:#5CC28A; --warn:#F0B53A; --bad:#F0705F;
+  --green:#2E6B4F; --terra:#C75E3C;
+  --shadow:0 2px 10px rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    --bg:#1B1510; --surface:#261D15; --surface-2:#33271B; --ink:#F6EAD6; --ink-2:#D9C6AA;
+    --muted:#B39C80; --line:#4A3928; --ok:#5CC28A; --warn:#F0B53A; --bad:#F0705F;
+    --green:#2E6B4F; --terra:#C75E3C;
+    --shadow:0 2px 10px rgba(0,0,0,.45);
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.35;-webkit-text-size-adjust:100%;
+  min-height:100dvh;
+}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
+button{cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+
+/* wood grain texture (pure CSS) */
+.wood{
+  background-color:var(--wood2);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,.06) 2px 5px, transparent 5px 11px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, var(--wood1), var(--wood2));
+}
+html[data-theme="dark"] .wood{filter:brightness(.8)}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .wood{filter:brightness(.8)}}
+
+/* header */
+.top{
+  position:relative;z-index:30;
+  padding:calc(var(--sat) + 8px) calc(var(--sar) + 12px) 10px calc(var(--sal) + 12px);
+  color:#FFF4DC; box-shadow:0 2px 10px rgba(0,0,0,.25);
+  border-bottom:3px solid var(--gold);
+}
+.top h1{margin:0 0 8px;font-size:19px;letter-spacing:.2px;display:flex;align-items:center;gap:8px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.top h1 .sub{font-size:13px;font-weight:500;opacity:.85;margin-left:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,.28);border-radius:14px;padding:4px}
+.seg button{min-height:44px;border:0;border-radius:11px;background:transparent;color:#FFEBC4;font-weight:700;font-size:15px;padding:4px 6px}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#F6D27A,#D4A437);color:#3A2208;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.disc{font-size:12px;text-align:center;margin-top:6px;opacity:.9}
+
+/* sticky status */
+.status{
+  position:sticky;top:0;z-index:20;
+  margin:10px calc(var(--sar) + 12px) 0 calc(var(--sal) + 12px);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+  padding:10px 12px;
+}
+.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border-radius:999px;background:var(--surface-2);font-weight:700;font-size:15px}
+.chip.bank{background:linear-gradient(180deg,#2E6B4F,#1F4D3A);color:#FFF4DC;font-size:18px}
+.chip.game{font-size:13px;border:1.5px solid var(--terra);color:var(--terra)}
+.chip.delta.pos{color:var(--ok)} .chip.delta.neg{color:var(--bad)}
+.tierline{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:8px;color:var(--ink-2);font-weight:600;flex-wrap:wrap}
+.pbar{position:relative;height:14px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--amber),var(--gold));transition:width .35s ease;position:relative;overflow:hidden}
+.pbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);animation:shimmer 2.6s linear infinite}
+.pbar.locked i{background:linear-gradient(90deg,var(--terra),var(--bad))}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pbar .notch,.pbar .mk{position:absolute;top:0;bottom:0;width:3px;background:var(--terra-d)}
+.pbar .mk.w60{background:var(--warn)} .pbar .mk.w83{background:var(--bad)}
+.marks{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--ink-2)}
+.marks span{display:inline-flex;align-items:center;gap:4px}
+.marks b.dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+.dead{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.tag{display:inline-flex;align-items:center;min-height:26px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:.2px}
+.tag.rep{background:#E6F3EA;color:#1E6B3F;border:1px solid #9ED0B1}
+.tag.ex{background:var(--surface-2);color:var(--ink-2);border:1px dashed var(--muted)}
+.tag.warn{background:#FBE7B8;color:#6B4700}
+.tag.bad{background:var(--terra);color:#fff}
+.tag.ok{background:#DDF0E3;color:#1E6B3F}
+html[data-theme="dark"] .tag.rep{background:#1E3B2A;color:#8FE0AE;border-color:#2E6B4F}
+html[data-theme="dark"] .tag.ok{background:#1E3B2A;color:#8FE0AE}
+html[data-theme="dark"] .tag.warn{background:#4A370F;color:#F6D27A}
+@media (prefers-color-scheme: dark){
+ html[data-theme="auto"] .tag.rep{background:#1E3B2A;color:#8FE0AE;border-color:#2E6B4F}
+ html[data-theme="auto"] .tag.ok{background:#1E3B2A;color:#8FE0AE}
+ html[data-theme="auto"] .tag.warn{background:#4A370F;color:#F6D27A}
+}
+
+/* main */
+main{padding:12px calc(var(--sar) + 12px) calc(var(--sab) + 96px) calc(var(--sal) + 12px);max-width:900px;margin:0 auto}
+.tab{display:none} .tab.on{display:block;animation:fadein .2s ease}
+@keyframes fadein{from{opacity:.3}to{opacity:1}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:8px}
+.card h3{margin:12px 0 6px;font-size:16px}
+.note{font-size:14px;color:var(--ink-2);margin:6px 0}
+.note.warn{color:var(--warn);font-weight:600}
+small,.small{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--ink-2);margin:8px 0 4px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 10px;font-size:17px;
+}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;min-width:44px;padding:8px 14px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface-2);font-weight:700;font-size:16px;transition:transform .08s ease,filter .15s}
+.btn:active{transform:scale(.96);filter:brightness(.95)}
+.btn.pri{background:linear-gradient(180deg,#E8A63A,#C9821F);border-color:#A96A12;color:#2E1A05}
+.btn.grn{background:linear-gradient(180deg,#2E6B4F,#1F4D3A);border-color:#173C2C;color:#FFF4DC}
+.btn.ter{background:linear-gradient(180deg,#C75E3C,#9E4527);border-color:#7E3419;color:#fff}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.btn.sm{min-height:44px;font-size:14px;padding:6px 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btns>*{flex:1 1 auto}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);
+  padding:6px calc(var(--sar) + 4px) calc(var(--sab) + 6px) calc(var(--sal) + 4px);
+  background:var(--surface);border-top:2px solid var(--gold);box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+.tabs button{min-height:56px;border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;border-radius:12px}
+.tabs button[aria-selected="true"]{color:var(--terra);background:var(--surface-2)}
+.tabs .ico{width:24px;height:24px}
+
+/* summary bar */
+.sumbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sumbar div{background:var(--surface-2);border-radius:12px;padding:8px;text-align:center}
+.sumbar b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.sumbar span{font-size:12px;color:var(--ink-2)}
+.sumbar.over{outline:2.5px solid var(--bad)}
+.sumbar.over .rem b{color:var(--bad)}
+
+/* tier cards */
+.tier{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--bg);position:relative}
+.tier .th{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tier .th b{font-size:17px}
+.tier .tb{font-size:22px;font-weight:800;color:var(--terra);font-variant-numeric:tabular-nums}
+.denoms{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.denoms button{min-height:44px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);font-weight:700}
+.denoms button[aria-pressed="true"]{background:var(--green);color:#FFF4DC;border-color:var(--green)}
+.mini-seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--surface-2);padding:3px;border-radius:11px;width:100%}
+.mini-seg button{min-height:44px;border:0;border-radius:9px;background:transparent;font-weight:700;font-size:14px}
+.mini-seg button[aria-pressed="true"]{background:var(--amber);color:#2E1A05}
+.stepper{display:grid;grid-template-columns:48px 1fr 48px;gap:6px;align-items:center}
+.stepper button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);font-size:22px;font-weight:800}
+.stepper input{text-align:center;font-variant-numeric:tabular-nums}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.switch input{width:64px;height:44px;appearance:none;-webkit-appearance:none;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s;margin:0}
+.switch input::after{content:"";position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.switch input:checked{background:var(--green-2)}
+.switch input:checked::after{left:24px}
+.tlist{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.titem{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);flex-wrap:wrap}
+.titem.on{border-color:var(--amber);box-shadow:0 0 0 2px rgba(227,155,43,.35)}
+.titem .meta{flex:1 1 160px;min-width:0}
+.titem .meta b{display:block}
+.titem .acts{display:flex;gap:6px;flex-wrap:wrap}
+
+/* run */
+.runbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.spinbig{grid-column:1 / -1;min-height:76px;font-size:24px;border-radius:20px;position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .5s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(3);opacity:0}}
+.pulse{animation:pulse .35s ease}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(.95)}100%{transform:scale(1)}}
+.fshake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.batch{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.batch button{flex:1 1 56px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);font-weight:800}
+.lockbanner{border-radius:16px;padding:14px;margin-bottom:12px;color:#fff;background:linear-gradient(160deg,#C75E3C,#8C3A20);box-shadow:var(--shadow);border:3px solid var(--gold)}
+.lockbanner.amber{background:linear-gradient(160deg,#D99A1E,#A86F0C);color:#2E1A05}
+.lockbanner .walk{font-size:44px;font-weight:900;letter-spacing:4px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lockbanner p{margin:6px 0}
+.lockbanner .btn{background:#FFF4DC;color:#2E1A05;border-color:#FFF4DC}
+.leaveb{width:100%;border-collapse:collapse;font-size:14px}
+.leaveb td,.leaveb th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.leaveb tr.walk td{font-weight:800;color:var(--terra)}
+
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,10,4,.55)}
+.sheet .panel{width:100%;max-width:640px;max-height:94dvh;overflow-y:auto;overflow-x:hidden;background:var(--surface);border-radius:22px 22px 0 0;
+  padding:14px calc(var(--sar) + 14px) calc(var(--sab) + 18px) calc(var(--sal) + 14px);box-shadow:0 -6px 30px rgba(0,0,0,.35);animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet h2{margin:0;font-size:20px}
+.sheeth{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2}
+.xbtn{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface-2);font-size:20px;font-weight:800}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.fchips button{min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}
+.fchips button[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+.counters{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
+.counter{display:grid;grid-template-columns:1fr 132px;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+.counter .lab{font-weight:700;display:flex;align-items:center;gap:8px}
+.counter .lab small{display:block;font-weight:500}
+.counter .stp{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:2px}
+.counter .stp button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);font-size:22px;font-weight:800}
+.counter .stp output{text-align:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.counter.meter .stp{grid-template-columns:44px 1fr 44px}
+.meterrow .mv{font-size:15px;font-weight:800;color:var(--green-2);font-variant-numeric:tabular-nums}
+.linkbtn{background:none;border:0;color:var(--terra);text-decoration:underline;min-height:44px;padding:4px 6px;font-weight:700}
+.calc{background:var(--bg);border:2px solid var(--gold);border-radius:14px;padding:12px;margin-top:12px}
+.calc .big{font-size:34px;font-weight:900;color:var(--terra);font-variant-numeric:tabular-nums;line-height:1.1}
+.calc .mult{display:inline-block;font-size:20px;font-weight:900;background:var(--green);color:#FFE7A8;border-radius:10px;padding:2px 10px;margin-left:6px}
+.calc .ln{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:3px 0;font-variant-numeric:tabular-nums}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badges .tag{min-height:30px;font-size:13px}
+
+/* tags table */
+.tags{width:100%;border-collapse:separate;border-spacing:0 6px}
+.tags th{font-size:13px;color:var(--ink-2);text-align:center;padding:2px}
+.tags th:first-child{text-align:left}
+.tags td{padding:2px;text-align:center;vertical-align:top}
+.tags td:first-child{font-weight:800;text-align:left;white-space:nowrap;padding-right:4px}
+.tags .cell input{min-height:44px;text-align:center;padding:4px 2px;font-size:16px;font-variant-numeric:tabular-nums}
+.tags .cell .tag{margin-top:3px;font-size:10.5px;padding:1px 5px;min-height:20px;white-space:normal;line-height:1.15}
+.tags{border-spacing:0 3px}
+
+/* log */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--surface-2);border-radius:12px;padding:8px;text-align:center}
+.stats b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--ink-2)}
+.loglist{list-style:none;margin:8px 0 0;padding:0;max-height:520px;overflow-y:auto;overflow-x:hidden}
+.loglist li{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}
+.loglist li .t{color:var(--muted);font-size:12px}
+.loglist li .w{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.loglist li.feature{background:rgba(212,164,55,.14);border-radius:10px}
+.loglist li .replay{grid-column:1 / -1;justify-self:start}
+pre.export{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;max-height:300px;overflow:auto}
+
+/* info */
+.info h3{color:var(--terra)}
+.info ol,.info ul{padding-left:22px;margin:6px 0}
+.info li{margin:4px 0}
+.disclaimer{border:2px solid var(--terra);border-radius:14px;padding:12px;background:var(--surface-2);font-weight:600}
+
+/* celebration */
+.cele{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--sat) + 16px) calc(var(--sar) + 16px) calc(var(--sab) + 16px) calc(var(--sal) + 16px);
+  background:radial-gradient(circle at 50% 35%, #3E6B4A 0%, #1F4D3A 40%, #2A1A0E 100%);color:#FFF4DC;overflow:hidden;text-align:center}
+.cele canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.cele .inner{position:relative;z-index:3;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cele .fname{font-size:20px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold-l)}
+.houses{display:flex;gap:10px;justify-content:center;align-items:flex-end;min-height:120px}
+.houses .h{display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transform:translateY(30px) scale(.6)}
+.houses .h.show{animation:pop .55s cubic-bezier(.2,1.4,.4,1) forwards}
+.houses .h svg{width:72px;height:84px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.houses .h span{font-size:13px;font-weight:800}
+.houses .h em{font-style:normal;font-size:12px;background:rgba(0,0,0,.35);border-radius:8px;padding:1px 6px}
+@keyframes pop{to{opacity:1;transform:none}}
+.cele .winlab{font-size:22px;font-weight:900;letter-spacing:6px;color:var(--gold-l);margin-top:4px}
+.cele .winamt{font-size:64px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#FFF1B8,#F2C94C 45%,#C98A12);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(60,30,0,.8)) drop-shadow(0 0 18px rgba(242,210,122,.6))}
+.cele .multb{font-size:26px;font-weight:900;padding:4px 16px;border-radius:999px;background:rgba(0,0,0,.35);border:2px solid var(--gold);color:#FFE7A8}
+.floaties{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.85}
+.floaties .fb{position:absolute;bottom:-60px;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 8px;border-radius:999px;
+  font-weight:900;font-size:13px;color:#3A2208;background:radial-gradient(circle at 35% 30%,#FFF1B8,#E0AE3A 60%,#A8741A);box-shadow:0 2px 6px rgba(0,0,0,.4);
+  animation:floatup linear forwards}
+.floaties .fb.meter{background:radial-gradient(circle at 35% 30%,#FFE0D0,#D9694A 60%,#8C3A20);color:#fff}
+.floaties .fb.hat{background:radial-gradient(circle at 35% 30%,#E9F5DC,#6FA85A 60%,#2E6B4F);color:#fff}
+@keyframes floatup{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-110vh) rotate(360deg);opacity:.2}}
+.cele .rec{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cele .rec .tag{font-size:14px;min-height:32px}
+.cele .cont{min-height:52px;min-width:180px;margin-top:6px;position:relative;z-index:3}
+.cele.lvl1 .winamt{font-size:68px}
+.cele.lvl2 .inner::before,.cele.lvl1 .inner::before{content:"";position:absolute;left:50%;top:46%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(242,210,122,.0),rgba(242,210,122,.35),rgba(242,210,122,0),rgba(242,210,122,.35),rgba(242,210,122,0));
+  animation:halo 6s linear infinite;z-index:-1}
+.cele.lvl2 .inner::before{width:520px;height:520px;margin:-260px 0 0 -260px;animation-duration:3.5s}
+@keyframes halo{to{transform:rotate(360deg)}}
+.cele.lvl2 .winamt{font-size:74px;animation:glow 1.2s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 3px 0 rgba(60,30,0,.8)) drop-shadow(0 0 34px rgba(255,230,140,.95))}}
+.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 90px);transform:translateX(-50%);z-index:120;background:#2B1D12;color:#FFF4DC;padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);max-width:90vw}
+
+/* landscape 932x430 */
+@media (orientation:landscape) and (max-height:520px){
+  .top{padding-top:calc(var(--sat) + 4px);padding-bottom:6px}
+  .top h1{margin-bottom:4px;font-size:17px}
+  .disc{display:none}
+  .status{margin-top:6px;padding:6px 10px}
+  main{padding-bottom:calc(var(--sab) + 76px)}
+  .tabs button{min-height:48px}
+  .runbtns{grid-template-columns:repeat(4,1fr);gap:8px}
+  .spinbig{grid-column:auto;min-height:58px;font-size:19px}
+  .runbtns .btn{min-height:48px;font-size:14px;padding:6px 8px}
+  .card{padding:10px;margin-bottom:8px}
+  .status{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+  .status .tierline{margin-top:0}
+  .status .pbar{grid-column:1 / -1}
+  .status .marks,.status .dead{grid-column:1 / -1;margin-top:3px}
+  .houses .h svg{width:60px;height:70px}
+  .cele .winamt{font-size:50px}
+  .sheet .panel{max-width:760px}
+  .counters{grid-template-columns:1fr 1fr}
+}
+@media (min-width:700px){ .counters{grid-template-columns:1fr 1fr} }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .floaties{display:none}
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-tiers" viewBox="0 0 24 24"><path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/></symbol>
+<symbol id="i-run" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></symbol>
+<symbol id="i-tags" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></symbol>
+<symbol id="h-straw" viewBox="0 0 80 92"><path d="M8 44L40 10l32 34v42H8z" fill="#E3C36A" stroke="#8A6A22" stroke-width="3"/><path d="M4 46L40 6l36 40" fill="none" stroke="#C9A23E" stroke-width="8" stroke-linecap="round"/><path d="M14 52h52M14 62h52M14 72h52M24 46v40M40 46v40M56 46v40" stroke="#B08A2E" stroke-width="1.5"/><rect x="32" y="62" width="16" height="24" rx="2" fill="#7A4E1D"/></symbol>
+<symbol id="h-wood" viewBox="0 0 80 92"><path d="M8 42L40 12l32 30v44H8z" fill="#A9703D" stroke="#5E3A18" stroke-width="3"/><path d="M4 44L40 8l36 36" fill="none" stroke="#6E4520" stroke-width="8" stroke-linecap="round"/><path d="M10 52h60M10 62h60M10 72h60M10 82h60" stroke="#7A4E24" stroke-width="2"/><rect x="32" y="60" width="16" height="26" rx="2" fill="#4A2C10"/><rect x="14" y="54" width="12" height="10" fill="#F2D27A" stroke="#5E3A18" stroke-width="1.5"/><rect x="54" y="54" width="12" height="10" fill="#F2D27A" stroke="#5E3A18" stroke-width="1.5"/></symbol>
+<symbol id="h-mansion" viewBox="0 0 80 92"><rect x="10" y="34" width="60" height="52" fill="#E8DCC2" stroke="#6B5A3E" stroke-width="3"/><path d="M4 36L40 8l36 28z" fill="#8C3A20" stroke="#5A2412" stroke-width="3"/><rect x="34" y="60" width="12" height="26" fill="#5E3A18"/><rect x="16" y="42" width="11" height="12" fill="#9CC7D8" stroke="#6B5A3E" stroke-width="1.5"/><rect x="53" y="42" width="11" height="12" fill="#9CC7D8" stroke="#6B5A3E" stroke-width="1.5"/><rect x="16" y="62" width="11" height="12" fill="#9CC7D8" stroke="#6B5A3E" stroke-width="1.5"/><rect x="53" y="62" width="11" height="12" fill="#9CC7D8" stroke="#6B5A3E" stroke-width="1.5"/><rect x="8" y="84" width="64" height="4" fill="#6B5A3E"/></symbol>
+<symbol id="h-palace" viewBox="0 0 80 92"><rect x="6" y="40" width="68" height="46" fill="#F3E3B0" stroke="#9A7A24" stroke-width="3"/><path d="M40 2l14 18H26z" fill="#D4A437" stroke="#9A7A24" stroke-width="2.5"/><rect x="6" y="30" width="14" height="12" fill="#D4A437" stroke="#9A7A24" stroke-width="2"/><rect x="60" y="30" width="14" height="12" fill="#D4A437" stroke="#9A7A24" stroke-width="2"/><path d="M33 86V66a7 7 0 0 1 14 0v20z" fill="#8C3A20"/><rect x="12" y="50" width="9" height="16" rx="4" fill="#9CC7D8" stroke="#9A7A24" stroke-width="1.5"/><rect x="59" y="50" width="9" height="16" rx="4" fill="#9CC7D8" stroke="#9A7A24" stroke-width="1.5"/><circle cx="40" cy="28" r="3" fill="#B5502F"/><rect x="4" y="84" width="72" height="4" fill="#9A7A24"/></symbol>
+</defs></svg>
+
+<header class="top wood">
+  <h1>Tier Ladder Study <span class="sub">Huff N' Puff</span></h1>
+  <div class="seg" role="group" aria-label="Game">
+    <button id="g-lots" data-game="lots" aria-pressed="true">Huff n' Lots of Puff</button>
+    <button id="g-more" data-game="more" aria-pressed="false">Huff n' More Puff</button>
+  </div>
+  <div class="disc">Study &amp; logging tool only — not real-money gambling.</div>
+</header>
+
+<section class="status" id="status" aria-live="polite">
+  <div class="chips">
+    <span class="chip bank num" id="st-bank">$0.00</span>
+    <span class="chip delta num" id="st-delta">±$0.00</span>
+    <span class="chip game" id="st-game">Lots of Puff</span>
+  </div>
+  <div class="tierline"><span id="st-tier">No session</span><span id="st-spin" class="num"></span></div>
+  <div class="pbar" id="st-bar"><i id="st-fill"></i></div>
+  <div class="marks" id="st-marks"></div>
+  <div class="dead" id="st-dead" hidden></div>
+</section>
+
+<main>
+  <!-- TIERS -->
+  <section class="tab on" id="tab-tiers" data-tab="tiers">
+    <div class="card">
+      <h2>Tier builder</h2>
+      <div class="row between">
+        <div style="flex:1 1 200px"><label class="f" for="strat-select">Strategy</label><select id="strat-select"></select></div>
+      </div>
+      <div class="btns">
+        <button class="btn sm" id="btn-new">New</button>
+        <button class="btn sm" id="btn-dup">Duplicate</button>
+        <button class="btn sm" id="btn-rename">Rename</button>
+        <button class="btn sm danger" id="btn-del">Delete</button>
+      </div>
+      <p class="note" id="strat-note"></p>
+      <div id="tier-list"></div>
+      <div class="btns">
+        <button class="btn" id="btn-addtier">+ Add tier</button>
+        <button class="btn pri" id="btn-save">Save strategy</button>
+      </div>
+      <label class="f">Starting bankroll for ladder check</label>
+      <div class="batch" id="bank-presets-tiers"></div>
+      <label class="f" for="bank-custom-tiers">Custom bankroll ($)</label>
+      <input type="number" id="bank-custom-tiers" inputmode="decimal" min="0" step="1">
+      <div class="sumbar" id="ladder-sum"></div>
+      <p class="note" id="ladder-warn"></p>
+    </div>
+    <div class="card">
+      <h2>Starter templates</h2>
+      <div class="mini-seg" style="max-width:320px"><button id="tpl-game" aria-pressed="true">This game</button><button id="tpl-all" aria-pressed="false">All games</button></div>
+      <div class="tlist" id="tpl-list"></div>
+      <div class="btns"><button class="btn sm" id="btn-restore">Restore starters</button></div>
+    </div>
+  </section>
+
+  <!-- RUN -->
+  <section class="tab" id="tab-run" data-tab="run">
+    <div id="lock-area"></div>
+    <div class="card" id="setup-card">
+      <h2>Session setup</h2>
+      <label class="f">Starting bankroll</label>
+      <div class="batch" id="bank-presets-run"></div>
+      <label class="f" for="bank-custom-run">Custom bankroll ($)</label>
+      <input type="number" id="bank-custom-run" inputmode="decimal" min="0" step="1">
+      <label class="f" for="run-strat">Strategy</label>
+      <select id="run-strat"></select>
+      <p class="note" id="setup-note"></p>
+      <div class="btns"><button class="btn pri" id="btn-start">Start session</button></div>
+    </div>
+
+    <div class="card" id="runner-card" hidden>
+      <h2 id="runner-title">Runner</h2>
+      <p class="note" id="runner-tier"></p>
+      <div class="runbtns">
+        <button class="btn pri spinbig" id="btn-spin"><svg class="ico"><use href="#i-spin"/></svg> Spin · Blank / $0</button>
+        <button class="btn" id="btn-line">Line win (base hit)</button>
+        <button class="btn grn" id="btn-feature">Log feature</button>
+        <button class="btn" id="btn-batch">Batch of N spins</button>
+        <button class="btn" id="btn-undo">Undo last action</button>
+        <button class="btn sm" id="btn-preview">Preview celebration</button>
+      </div>
+      <div id="batch-panel" hidden>
+        <h3>Batch</h3>
+        <div class="batch" id="batch-quick"><button data-n="5">5</button><button data-n="10">10</button><button data-n="15">15</button><button data-n="20">20</button></div>
+        <div class="grid2">
+          <div><label class="f" for="batch-n">Spins (N)</label><input type="number" id="batch-n" inputmode="numeric" min="1" step="1" value="10"></div>
+          <div><label class="f" for="batch-win">Total base wins</label><input type="number" id="batch-win" inputmode="decimal" min="0" step="any" value="0"></div>
+        </div>
+        <div class="mini-seg" style="margin-top:6px"><button id="bw-cr" aria-pressed="true">Credits</button><button id="bw-dl" aria-pressed="false">Dollars</button></div>
+        <p class="note" id="batch-note"></p>
+        <div class="btns"><button class="btn pri" id="btn-batch-go">Run batch</button></div>
+      </div>
+      <div class="btns">
+        <button class="btn sm" id="btn-nexttier">Move to next tier</button>
+        <button class="btn sm ter" id="btn-end">End session</button>
+      </div>
+      <p class="note" id="runner-msg"></p>
+    </div>
+
+    <div class="card" id="game-notes"></div>
+  </section>
+
+  <!-- TAGS -->
+  <section class="tab" id="tab-tags" data-tab="tags">
+    <div class="card">
+      <h2 id="tags-title">Meter tags</h2>
+      <p class="note" id="tags-note"></p>
+      <div style="overflow:visible"><table class="tags" id="tags-table"></table></div>
+      <p class="note" id="tags-updated"></p>
+      <div class="btns"><button class="btn sm danger" id="btn-reset-tags">Reset game tags</button></div>
+      <p class="note">Tags are stored separately for each game and each denomination, in dollars. A meter pays the tagged dollar amount for the active game and denom — it does not scale with bet.</p>
+    </div>
+  </section>
+
+  <!-- LOG -->
+  <section class="tab" id="tab-log" data-tab="log">
+    <div class="card">
+      <h2>Session summary</h2>
+      <p class="note" id="log-scope"></p>
+      <div class="stats" id="log-stats"></div>
+      <h3>Features by tier</h3>
+      <div id="log-fbt"></div>
+      <h3>Walk-rule compliance</h3>
+      <div id="log-comp"></div>
+    </div>
+    <div class="card">
+      <h2>Event log</h2>
+      <ul class="loglist" id="log-list"></ul>
+    </div>
+    <div class="card">
+      <h2>Export</h2>
+      <div class="btns">
+        <button class="btn sm" id="btn-copy-txt">Copy text</button>
+        <button class="btn sm" id="btn-dl-txt">Download .txt</button>
+        <button class="btn sm" id="btn-copy-json">Copy JSON</button>
+        <button class="btn sm" id="btn-dl-json">Download .json</button>
+      </div>
+      <pre class="export" id="export-preview" hidden></pre>
+    </div>
+    <div class="card">
+      <h2>Session history</h2>
+      <div class="tlist" id="history-list"></div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section class="tab info" id="tab-info" data-tab="info">
+    <div class="card">
+      <h2>Settings</h2>
+      <label class="f">Theme</label>
+      <div class="seg wood" style="background:var(--surface-2)" id="theme-seg">
+        <button data-theme-set="auto">Auto</button><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button>
+      </div>
+      <label class="switch" style="margin-top:10px"><input type="checkbox" id="opt-hardwall" checked> Lots of Puff: lock spins at the 83 hard wall</label>
+    </div>
+    <div class="card">
+      <h2>Add to Home Screen (iPhone)</h2>
+      <ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Launch it from the icon. After the first load it works offline.</li></ol>
+    </div>
+    <div class="card">
+      <h2>Updating meter tags from the glass</h2>
+      <ol><li>Pick the game at the top (Lots of Puff or More Puff). Each game keeps its own tags.</li><li>Open the <b>Tags</b> tab.</li><li>Read the Mini / Minor / Major / Grand amounts shown on the machine for the denomination you are playing.</li><li>Type each dollar amount into the matching denom column. Changes save automatically.</li><li>Repeat for each denomination you play. Use “Reset game tags” to go back to the starting values.</li></ol>
+      <p class="note">Tags marked <span class="tag rep">Reported</span> are values you reported. Other cells are placeholders to fill from the glass.</p>
+    </div>
+    <div class="card" id="info-games"></div>
+    <div class="card">
+      <h2>Disclaimer</h2>
+      <div class="disclaimer">Study and logging tool only — not real-money gambling. This app does not simulate machine odds and makes no odds, hit-rate or RTP claims. It records what you enter and does the arithmetic. No tier ladder or strategy can beat a slot machine over the long term; every spin has a negative expected value. Play only with money you can afford to lose.</div>
+      <p class="note">If gambling stops being fun, call or text <b>1-800-GAMBLER</b>.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" data-go="tiers" aria-selected="true"><svg class="ico"><use href="#i-tiers"/></svg>Tiers</button>
+  <button role="tab" data-go="run" aria-selected="false"><svg class="ico"><use href="#i-run"/></svg>Run</button>
+  <button role="tab" data-go="tags" aria-selected="false"><svg class="ico"><use href="#i-tags"/></svg>Tags</button>
+  <button role="tab" data-go="log" aria-selected="false"><svg class="ico"><use href="#i-log"/></svg>Log</button>
+  <button role="tab" data-go="info" aria-selected="false"><svg class="ico"><use href="#i-info"/></svg>Info</button>
+</nav>
+
+<!-- Line win sheet -->
+<div class="sheet" id="sheet-line" hidden role="dialog" aria-modal="true" aria-label="Line win">
+  <div class="panel">
+    <div class="sheeth"><h2>Line win (base hit)</h2><button class="xbtn" data-close="sheet-line" aria-label="Close">×</button></div>
+    <p class="note" id="line-ctx"></p>
+    <div class="mini-seg"><button id="lw-cr" aria-pressed="true">Credits</button><button id="lw-dl" aria-pressed="false">Dollars</button></div>
+    <label class="f" for="line-val">Win amount</label>
+    <input type="number" id="line-val" inputmode="decimal" min="0" step="any" value="">
+    <div class="calc"><div class="ln"><span>Credits</span><b id="line-cr" class="num">0</b></div><div class="ln"><span>Dollars (credits × denom)</span><b id="line-dl" class="num">$0.00</b></div></div>
+    <div class="btns"><button class="btn pri" id="btn-line-save">Save line win</button></div>
+  </div>
+</div>
+
+<!-- Feature sheet -->
+<div class="sheet" id="sheet-feature" hidden role="dialog" aria-modal="true" aria-label="Log feature">
+  <div class="panel">
+    <div class="sheeth"><h2 id="feat-title">Log feature</h2><button class="xbtn" data-close="sheet-feature" aria-label="Close">×</button></div>
+    <p class="note" id="feat-ctx"></p>
+    <label class="f">Feature</label>
+    <div class="fchips" id="feat-chips"></div>
+    <label class="f">Houses &amp; symbols</label>
+    <div class="counters" id="feat-houses"></div>
+    <details style="margin-top:8px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:700">House-tile value helper (scales with total bet)</summary>
+      <p class="note" id="house-help-note"></p>
+      <div class="counters" id="house-vals"></div>
+      <p class="note" id="house-help-out"></p>
+      <div class="btns"><button class="btn sm" id="btn-use-house">Use helper credits</button></div>
+    </details>
+    <label class="f">Meters hit</label>
+    <div class="counters" id="feat-meters"></div>
+    <div class="grid2">
+      <div><label class="f" for="feat-credits">Feature credits</label><input type="number" id="feat-credits" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div><label class="f" for="feat-dollars">or credits in $</label><input type="number" id="feat-dollars" inputmode="decimal" min="0" step="any" value=""></div>
+    </div>
+    <div class="calc" id="feat-calc"></div>
+    <div class="btns"><button class="btn pri" id="btn-feat-save">Save feature &amp; celebrate</button></div>
+  </div>
+</div>
+
+<!-- Generic confirm / prompt -->
+<div class="sheet" id="sheet-ask" hidden role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="sheeth"><h2 id="ask-title">Confirm</h2><button class="xbtn" data-close="sheet-ask" aria-label="Close">×</button></div>
+    <p id="ask-msg"></p>
+    <div id="ask-input-wrap" hidden><input type="text" id="ask-input"></div>
+    <div class="btns"><button class="btn" data-close="sheet-ask">Cancel</button><button class="btn pri" id="ask-ok">OK</button></div>
+  </div>
+</div>
+
+<!-- Celebration -->
+<div class="cele lvl0" id="cele" hidden role="dialog" aria-modal="true" aria-label="Feature win">
+  <canvas id="cele-canvas"></canvas>
+  <div class="floaties" id="cele-float"></div>
+  <div class="inner">
+    <div class="fname" id="cele-name">Feature</div>
+    <div class="houses" id="cele-houses"></div>
+    <div class="winlab">WIN</div>
+    <div class="winamt num" id="cele-amt">$0.00</div>
+    <div class="multb num" id="cele-mult">0.0×</div>
+    <div class="rec" id="cele-rec"></div>
+    <button class="btn pri cont" id="cele-cont">Continue</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* Data: separate game definitions, meter tags, starter templates, cent-safe math */
+'use strict';
+const DENOMS = [1, 2, 5, 10, 25]; // cents
+const METERS = ['mini', 'minor', 'major', 'grand'];
+const METER_LABEL = { mini: 'Mini', minor: 'Minor', major: 'Major', grand: 'Grand' };
+
+// Meter tag cell: { c: cents, src: 'reported' | 'glass' | 'edited' }
+function emptyTags() {
+  const t = {};
+  for (const dn of DENOMS) { t[dn] = {}; for (const m of METERS) t[dn][m] = { c: 0, src: 'glass' }; }
+  return t;
+}
+function lotsDefaultTags() {
+  const t = emptyTags();
+  t[1].minor = { c: 5000, src: 'reported' };
+  t[2].minor = { c: 10000, src: 'reported' };
+  t[5].minor = { c: 50000, src: 'reported' };
+  t[25].mini = { c: 25000, src: 'reported' };
+  return t;
+}
+const GAMES = {
+  lots: {
+    id: 'lots', name: "Huff n' Lots of Puff", short: 'Lots of Puff', home: true,
+    houses: ['straw', 'wood', 'mansion', 'palace'],
+    counters: ['hats', 'saws'],
+    features: ['Free Spins (Hats)', 'Buzz Saw', 'Super Wheel', 'Palaces Feature', 'Custom'],
+    houseNote: 'Village / house feature with straw, wood, mansion and palace tiles. House tiles scale with total bet; meters pay the tagged amount for the active denom.',
+    tagNote: 'Lots of Puff tags. Values you reported are badged “Reported”; other cells are placeholders — set them from the glass.',
+    leaveBands: [
+      { name: 'Low', mult: '~4–15×', range: [30, 112.5] },
+      { name: 'Low-mid', mult: '~39–46×', range: [292.5, 345] },
+      { name: 'Mid', mult: '~64–74×', range: [480, 555] },
+      { name: 'Mid-high', mult: '~104–112×', range: [780, 840], walk: true },
+      { name: 'High', mult: 'Major / Grand', range: null, walk: true }
+    ],
+    walkDollars: 780,
+    dead: { ugly: 60, wall: 83 },
+    defaultTags: lotsDefaultTags
+  },
+  more: {
+    id: 'more', name: "Huff n' More Puff", short: 'More Puff', home: false,
+    houses: ['straw', 'wood', 'mansion'],
+    counters: ['hats', 'saws'],
+    features: ['Free Spins (Hats)', 'Buzz Saw', 'Mega Hat', 'Mansions Feature', 'Wheel Feature', 'Custom'],
+    houseNote: 'Houses reset after each bonus — no carry-over between bonuses or players. House frames: straw, wood, mansion (palace is not part of the base More Puff house set).',
+    tagNote: 'Set from glass (separate from Lots of Puff). More Puff keeps its own meter tags.',
+    leaveBands: null, dead: null,
+    defaultTags: emptyTags
+  }
+};
+const HOUSE_LABEL = { straw: 'Straw', wood: 'Wood', mansion: 'Mansion', palace: 'Palace', hats: 'Hats', saws: 'Saws' };
+
+function tier(denom, credits, spins, walkAt, threshold) {
+  return { denom, mode: 'credits', credits, directC: denom * credits, spins, walkOn: walkAt != null, walkAt: walkAt || spins, threshold: threshold || 'tier' };
+}
+const STARTERS = [
+  { id: 'st-lots-750', name: '$7.50 home only', game: 'lots', starter: true,
+    note: 'Lots of Puff: one tier at $7.50 (10¢ × 75 credits) for 15 spins, walk at spin 12 if no recovering feature. Reference: your observed $7.50 leave bands; walk guidance Houses $780+ / Major / Grand.',
+    tiers: [tier(10, 75, 15, 12)] },
+  { id: 'st-lots-short15', name: 'short $15 look', game: 'lots', starter: true,
+    note: 'Lots of Puff: $0.75 × 8 spins ($6.00), then $1.50 × 6 spins ($9.00). Total $15.00.',
+    tiers: [tier(1, 75, 8, 8), tier(2, 75, 6, 6)] },
+  { id: 'st-more-7530', name: '$0.75 × 30 then $10', game: 'more', starter: true,
+    note: 'More Puff pattern (e.g., when Lots of Puff is blank): $0.75 × 30 spins ($22.50), then 10¢ / $10.00 × 10 spins ($100.00, walk at 8). Total $122.50. Separate title — houses reset after each bonus.',
+    tiers: [tier(1, 75, 30, 30), tier(10, 100, 10, 8)] }
+];
+
+/* ---- cent-safe math ---- */
+const toC = (dollars) => Math.round((Number(dollars) || 0) * 100);
+const fmt = (c) => (c < 0 ? '-$' : '$') + (Math.abs(Math.round(c)) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtSigned = (c) => (c > 0 ? '+' : c < 0 ? '−' : '±') + fmt(Math.abs(c));
+function tierBetC(t) { return t.mode === 'direct' ? Math.round(t.directC) : Math.round(t.credits * t.denom); }
+function tierCredits(t) { return t.mode === 'direct' ? Math.round(t.directC / t.denom) : Math.round(t.credits); }
+function tierCostC(t) { return tierBetC(t) * Math.max(0, Math.round(t.spins)); }
+function ladderCostC(tiers) { return tiers.reduce((s, t) => s + tierCostC(t), 0); }
+function multiple(winC, betC) { return betC > 0 ? winC / betC : 0; }
+const fmtX = (x) => (Math.round(x * 10) / 10).toFixed(1) + '×';
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+function uid(p) { return (p || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+/* App core: state, persistence, tier builder, session engine */
+'use strict';
+const LS_KEY = 'huffTierLadder.v1';
+const $ = (id) => document.getElementById(id);
+const qa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+function freshState() {
+  return {
+    v: 1, theme: 'auto', game: 'lots', bankrollC: 30000, hardWallLock: true,
+    tags: { lots: GAMES.lots.defaultTags(), more: GAMES.more.defaultTags() },
+    tagsUpdated: { lots: null, more: null },
+    houseVals: { lots: { straw: 0, wood: 0, mansion: 0, palace: 0 }, more: { straw: 0, wood: 0, mansion: 0 } },
+    strategies: clone(STARTERS),
+    selected: { lots: 'st-lots-750', more: 'st-more-7530' },
+    session: null, history: []
+  };
+}
+let S = load();
+function load() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return freshState();
+    const o = JSON.parse(raw);
+    const f = freshState();
+    const s = Object.assign(f, o);
+    for (const g of ['lots', 'more']) {
+      if (!s.tags[g]) s.tags[g] = GAMES[g].defaultTags();
+      for (const dn of DENOMS) for (const m of METERS) {
+        if (!s.tags[g][dn] || !s.tags[g][dn][m]) { s.tags[g][dn] = s.tags[g][dn] || {}; s.tags[g][dn][m] = { c: 0, src: 'glass' }; }
+      }
+    }
+    if (!Array.isArray(s.strategies) || !s.strategies.length) s.strategies = clone(STARTERS);
+    return s;
+  } catch (e) { return freshState(); }
+}
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { toast('Could not save locally'); } }
+
+let toastT = null;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2200); }
+
+const G = () => GAMES[S.game];
+function strategiesFor(game) { return S.strategies.filter((s) => s.game === game); }
+function currentStrategy(game) {
+  game = game || S.game;
+  let st = S.strategies.find((s) => s.id === S.selected[game] && s.game === game);
+  if (!st) { st = strategiesFor(game)[0]; if (st) S.selected[game] = st.id; }
+  return st || null;
+}
+
+/* ---------- session helpers ---------- */
+const sess = () => S.session;
+function sessActive() { return S.session && !S.session.ended; }
+function curTier(ss) { return ss.tiers[ss.tierIdx]; }
+function tierSpinsDone(ss, idx) { return ss.events.filter((e) => e.kind === 'spin' && e.tier === idx && !e.undone).length; }
+function pushUndo(ss) {
+  const snap = clone(ss); delete snap.undo;
+  ss.undo.push(snap);
+  if (ss.undo.length > 60) ss.undo.shift();
+}
+function logEvent(ss, e) {
+  e.id = uid('e'); e.ts = new Date().toISOString(); e.game = ss.game; e.bankC = ss.bankC;
+  ss.events.push(e); return e;
+}
+function featureRecovered(ss, idx, winC) {
+  const t = ss.tiers[idx];
+  const target = t.threshold === 'ladder' ? ladderCostC(ss.tiers) : tierCostC(t);
+  return winC >= target;
+}
+// Dead-chair streak: consecutive spins without a feature since session start (Lots of Puff)
+function deadStreak(ss) {
+  let n = 0;
+  for (let i = ss.events.length - 1; i >= 0; i--) {
+    const e = ss.events[i];
+    if (e.kind !== 'spin') continue;
+    if (e.type === 'feature') break;
+    n++;
+  }
+  return n;
+}
+function tierHadRecoveringFeature(ss, idx) {
+  return ss.events.some((e) => e.kind === 'spin' && e.type === 'feature' && e.tier === idx && e.recoveredRule);
+}
+function computeLock(ss) {
+  if (ss.ended) return null;
+  const t = curTier(ss);
+  const bet = tierBetC(t);
+  const done = tierSpinsDone(ss, ss.tierIdx);
+  if (t.walkOn && done >= t.walkAt && !ss.walkCleared[ss.tierIdx] && !tierHadRecoveringFeature(ss, ss.tierIdx)) {
+    return { kind: 'walk', tier: ss.tierIdx, at: t.walkAt };
+  }
+  if (ss.game === 'lots' && S.hardWallLock && deadStreak(ss) >= GAMES.lots.dead.wall && !ss.wallCleared) {
+    return { kind: 'wall', tier: ss.tierIdx, at: GAMES.lots.dead.wall };
+  }
+  if (ss.bankC < bet) return { kind: 'bank', tier: ss.tierIdx };
+  return null;
+}
+function refreshLock(ss) {
+  const prev = ss.lock;
+  ss.lock = computeLock(ss);
+  if (ss.lock && (!prev || prev.kind !== ss.lock.kind || prev.tier !== ss.lock.tier)) {
+    logEvent(ss, { kind: 'lock', tier: ss.tierIdx, lock: ss.lock.kind, betC: 0, winC: 0 });
+  }
+}
+
+function startSession(game, strat, startC) {
+  const ss = {
+    id: uid('s'), game, strategyId: strat.id, strategyName: strat.name, tiers: clone(strat.tiers),
+    startC, bankC: startC, tierIdx: 0, events: [], undo: [], lock: null, ended: false,
+    walkCleared: strat.tiers.map(() => false), wallCleared: false, compliance: [], startedAt: new Date().toISOString()
+  };
+  logEvent(ss, { kind: 'start', tier: 0, betC: 0, winC: 0, startC });
+  S.session = ss;
+  save();
+  return ss;
+}
+
+// Record one spin. type: blank | line | feature. extra fields merged.
+function recordSpin(ss, type, winC, extra) {
+  const t = curTier(ss);
+  const bet = tierBetC(t);
+  ss.bankC += -bet + (winC || 0);
+  const e = Object.assign({ kind: 'spin', type, tier: ss.tierIdx, denom: t.denom, betC: bet, winC: winC || 0 }, extra || {});
+  if (type === 'feature') {
+    e.recoveredTier = winC >= tierCostC(t);
+    e.recoveredLadder = winC >= ladderCostC(ss.tiers);
+    e.recoveredRule = featureRecovered(ss, ss.tierIdx, winC);
+    e.mult = multiple(winC, bet);
+  }
+  const done = tierSpinsDone(ss, ss.tierIdx) + 1;
+  e.tierSpin = done;
+  logEvent(ss, e);
+  if (type === 'feature') ss.wallCleared = false;
+  return e;
+}
+
+function doBlank() {
+  const ss = sess(); if (!sessActive() || ss.lock) return null;
+  pushUndo(ss);
+  const e = recordSpin(ss, 'blank', 0);
+  refreshLock(ss); save(); return e;
+}
+function doLine(winC) {
+  const ss = sess(); if (!sessActive() || ss.lock) return null;
+  pushUndo(ss);
+  const e = recordSpin(ss, 'line', Math.max(0, Math.round(winC)));
+  refreshLock(ss); save(); return e;
+}
+function doFeature(f) {
+  const ss = sess(); if (!sessActive() || ss.lock) return null;
+  pushUndo(ss);
+  const e = recordSpin(ss, 'feature', f.winC, f);
+  refreshLock(ss); save(); return e;
+}
+// Batch: blank spins, stopping right before/at any stop rule. Optional base-win total added on last spin.
+function doBatch(n, baseWinC) {
+  const ss = sess(); if (!sessActive() || ss.lock) return { done: 0, stopped: true };
+  n = Math.max(1, Math.floor(n || 0));
+  pushUndo(ss);
+  let done = 0; const made = [];
+  for (let i = 0; i < n; i++) {
+    if (computeLock(ss)) break;
+    made.push(recordSpin(ss, 'blank', 0, { batch: true }));
+    done++;
+    // stop early if a stop rule is now reached
+    const lk = computeLock(ss);
+    if (lk && i < n - 1) break;
+  }
+  if (baseWinC > 0 && made.length) {
+    const last = made[made.length - 1];
+    last.winC += Math.round(baseWinC); last.type = 'line'; last.batchWin = true;
+    ss.bankC += Math.round(baseWinC); last.bankC = ss.bankC;
+  }
+  const batchId = uid('b');
+  made.forEach((e) => { e.batchId = batchId; });
+  refreshLock(ss); save();
+  return { done, requested: n, stopped: done < n, lock: ss.lock };
+}
+function undoLast() {
+  const ss = sess(); if (!ss || !ss.undo.length) return false;
+  const snap = ss.undo.pop();
+  const undoStack = ss.undo;
+  S.session = snap; S.session.undo = undoStack;
+  save(); return true;
+}
+function moveNextTier(reason) {
+  const ss = sess(); if (!sessActive()) return false;
+  if (ss.tierIdx >= ss.tiers.length - 1) return false;
+  pushUndo(ss);
+  if (ss.lock && (ss.lock.kind === 'walk' || ss.lock.kind === 'wall')) {
+    ss.compliance.push({ tier: ss.tierIdx, lock: ss.lock.kind, action: 'next', compliant: true, ts: new Date().toISOString() });
+    logEvent(ss, { kind: 'decision', tier: ss.tierIdx, action: 'next', lock: ss.lock.kind, compliant: true, betC: 0, winC: 0 });
+  } else {
+    logEvent(ss, { kind: 'decision', tier: ss.tierIdx, action: 'next-early', betC: 0, winC: 0 });
+  }
+  ss.tierIdx++;
+  refreshLock(ss); save(); return true;
+}
+function overrideLock() {
+  const ss = sess(); if (!sessActive() || !ss.lock) return false;
+  if (ss.lock.kind === 'bank') return false;
+  pushUndo(ss);
+  const k = ss.lock.kind;
+  ss.compliance.push({ tier: ss.tierIdx, lock: k, action: 'override', compliant: false, ts: new Date().toISOString() });
+  logEvent(ss, { kind: 'decision', tier: ss.tierIdx, action: 'override', lock: k, compliant: false, betC: 0, winC: 0 });
+  if (k === 'walk') ss.walkCleared[ss.tierIdx] = true;
+  if (k === 'wall') ss.wallCleared = true;
+  refreshLock(ss); save(); return true;
+}
+function endSession(walkAway) {
+  const ss = sess(); if (!ss || ss.ended) return null;
+  pushUndo(ss);
+  if (walkAway && ss.lock) {
+    ss.compliance.push({ tier: ss.tierIdx, lock: ss.lock.kind, action: 'walk', compliant: true, ts: new Date().toISOString() });
+    logEvent(ss, { kind: 'decision', tier: ss.tierIdx, action: 'walk', lock: ss.lock.kind, compliant: true, betC: 0, winC: 0 });
+  }
+  ss.ended = true; ss.endedAt = new Date().toISOString(); ss.lock = null;
+  logEvent(ss, { kind: 'end', tier: ss.tierIdx, betC: 0, winC: 0, walkAway: !!walkAway });
+  const h = clone(ss); delete h.undo;
+  h.summary = summarize(h);
+  S.history.unshift(h);
+  if (S.history.length > 50) S.history.length = 50;
+  S.session = null;
+  save(); return h;
+}
+
+/* ---------- summary ---------- */
+function summarize(ss) {
+  const spins = ss.events.filter((e) => e.kind === 'spin');
+  const coinIn = spins.reduce((s, e) => s + e.betC, 0);
+  const won = spins.reduce((s, e) => s + e.winC, 0);
+  let blankNoWin = 0, blankNoFeat = 0, curNW = 0, curNF = 0;
+  for (const e of spins) {
+    if (e.winC > 0) curNW = 0; else { curNW++; blankNoWin = Math.max(blankNoWin, curNW); }
+    if (e.type === 'feature') curNF = 0; else { curNF++; blankNoFeat = Math.max(blankNoFeat, curNF); }
+  }
+  const byTier = ss.tiers.map((t, i) => {
+    const ts = spins.filter((e) => e.tier === i);
+    const feats = ts.filter((e) => e.type === 'feature');
+    return { tier: i + 1, betC: tierBetC(t), spins: ts.length, features: feats.length, featureWinC: feats.reduce((s, e) => s + e.winC, 0),
+      recovered: feats.some((e) => e.recoveredTier), bestMult: feats.reduce((m, e) => Math.max(m, e.mult || 0), 0) };
+  });
+  const comp = ss.compliance || [];
+  return {
+    spins: spins.length, coinInC: coinIn, wonC: won, netC: won - coinIn, startC: ss.startC, endC: ss.bankC,
+    features: spins.filter((e) => e.type === 'feature').length,
+    longestNoWin: blankNoWin, longestNoFeature: blankNoFeat, byTier,
+    locks: ss.events.filter((e) => e.kind === 'lock').length,
+    compliant: comp.filter((c) => c.compliant).length, overrides: comp.filter((c) => !c.compliant).length,
+    unresolvedLocks: ss.events.filter((e) => e.kind === 'lock').length - comp.length
+  };
+}
+
+/* UI: rendering for header, status, tiers, run, tags, info, sheets */
+'use strict';
+let curTab = 'tiers';
+let tplAll = false;
+let editing = null; // working copy of strategy in tier builder
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', S.theme || 'auto');
+  qa('#theme-seg button').forEach((b) => {
+    const on = b.dataset.themeSet === (S.theme || 'auto');
+    b.setAttribute('aria-pressed', on);
+    b.style.background = on ? 'linear-gradient(180deg,#F6D27A,#D4A437)' : 'transparent';
+    b.style.color = on ? '#3A2208' : 'var(--ink)';
+  });
+}
+function setGame(g) {
+  S.game = g; save();
+  editing = null;
+  qa('.seg [data-game]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.game === g));
+  renderAll();
+}
+function showTab(t) {
+  curTab = t;
+  qa('.tab').forEach((s) => s.classList.toggle('on', s.dataset.tab === t));
+  qa('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.go === t));
+  if (t === 'log') renderLog();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- status bar ---------- */
+function renderStatus() {
+  const ss = sess();
+  $('st-game').textContent = G().short + (G().home ? ' · home' : '');
+  const marks = $('st-marks'); marks.innerHTML = '';
+  const bar = $('st-bar'); qa('.notch,.mk', bar).forEach((n) => n.remove());
+  const dead = $('st-dead'); dead.hidden = true; dead.innerHTML = '';
+  if (!ss) {
+    $('st-bank').textContent = fmt(S.bankrollC);
+    $('st-delta').textContent = '±$0.00'; $('st-delta').className = 'chip delta num';
+    $('st-tier').textContent = 'No active session'; $('st-spin').textContent = '';
+    $('st-fill').style.width = '0%'; bar.classList.remove('locked');
+    return;
+  }
+  $('st-bank').textContent = fmt(ss.bankC);
+  const d = ss.bankC - ss.startC;
+  $('st-delta').textContent = fmtSigned(d); $('st-delta').className = 'chip delta num ' + (d > 0 ? 'pos' : d < 0 ? 'neg' : '');
+  $('st-game').textContent = GAMES[ss.game].short + ' session';
+  const t = curTier(ss);
+  const done = tierSpinsDone(ss, ss.tierIdx);
+  $('st-tier').textContent = 'Tier ' + (ss.tierIdx + 1) + ' of ' + ss.tiers.length + ' · ' + fmt(tierBetC(t)) + '/spin' + (ss.ended ? ' · ended' : '');
+  $('st-spin').textContent = 'Spin ' + done + ' / ' + t.spins + (t.walkOn ? ' · walk @' + t.walkAt : '');
+  const pct = Math.min(100, t.spins ? (done / t.spins) * 100 : 0);
+  $('st-fill').style.width = pct + '%';
+  bar.classList.toggle('locked', !!ss.lock);
+  const scale = Math.max(t.spins, t.walkOn ? t.walkAt : 0, 1);
+  if (t.walkOn) {
+    const n = document.createElement('span'); n.className = 'notch'; n.style.left = Math.min(99, (t.walkAt / scale) * 100) + '%'; bar.appendChild(n);
+    marks.innerHTML += '<span><b class="dot" style="background:var(--terra-d)"></b>walk rule @ spin ' + t.walkAt + '</span>';
+  }
+  if (ss.game === 'lots') {
+    const ds = deadStreak(ss);
+    const dscale = Math.max(GAMES.lots.dead.wall + 7, ds);
+    for (const [k, cls] of [[60, 'w60'], [83, 'w83']]) {
+      // markers shown relative to tier planned scale only if within; show as labels otherwise
+    }
+    dead.hidden = false;
+    let chip = '<span class="num">Dead-chair streak: <b>' + ds + '</b> spins without a feature</span>';
+    if (ds >= 83) chip += '<span class="tag bad">83 hard wall — consider walking this chair</span>';
+    else if (ds >= 60) chip += '<span class="tag warn">60 ugly — dead chair warning</span>';
+    else chip += '<span class="small">60 ugly · 83 hard wall</span>';
+    dead.innerHTML = chip;
+    marks.innerHTML += '<span><b class="dot" style="background:var(--warn)"></b>60 ugly</span><span><b class="dot" style="background:var(--bad)"></b>83 hard wall</span>';
+  }
+}
+
+/* ---------- bankroll presets ---------- */
+function renderBankPresets() {
+  for (const [id, inp] of [['bank-presets-tiers', 'bank-custom-tiers'], ['bank-presets-run', 'bank-custom-run']]) {
+    const el = $(id);
+    el.innerHTML = [200, 300, 400, 500, 600].map((v) => '<button data-b="' + v + '" class="' + (S.bankrollC === v * 100 ? 'btn pri sm' : '') + '">$' + v + '</button>').join('');
+    qa('button', el).forEach((b) => b.onclick = () => { S.bankrollC = Number(b.dataset.b) * 100; save(); renderBankPresets(); renderLadderSum(); renderStatus(); });
+    if (document.activeElement !== $(inp)) $(inp).value = (S.bankrollC / 100).toString();
+  }
+}
+
+/* ---------- tier builder ---------- */
+function getEditing() {
+  const st = currentStrategy();
+  if (!st) return null;
+  if (!editing || editing.id !== st.id) editing = clone(st);
+  return editing;
+}
+function renderStratSelects() {
+  const list = strategiesFor(S.game);
+  const opts = list.map((s) => '<option value="' + esc(s.id) + '">' + esc(s.name) + (s.starter ? ' (starter)' : '') + '</option>').join('');
+  const sel = currentStrategy();
+  for (const id of ['strat-select', 'run-strat']) {
+    $(id).innerHTML = opts || '<option value="">No strategies</option>';
+    if (sel) $(id).value = sel.id;
+  }
+}
+function tierCardHTML(t, i, n) {
+  const bet = tierBetC(t);
+  const cr = tierCredits(t);
+  const whole = t.mode !== 'direct' || Math.abs(t.directC / t.denom - cr) < 1e-9;
+  return '<div class="tier" data-i="' + i + '">' +
+    '<div class="th"><b>Tier ' + (i + 1) + '</b><span class="tb">' + fmt(bet) + '</span>' +
+    '<span class="acts" style="display:flex;gap:4px">' +
+    '<button class="btn sm" data-act="up" aria-label="Move tier up"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+    '<button class="btn sm" data-act="down" aria-label="Move tier down"' + (i === n - 1 ? ' disabled' : '') + '>↓</button>' +
+    '<button class="btn sm danger" data-act="del" aria-label="Delete tier"' + (n === 1 ? ' disabled' : '') + '>✕</button></span></div>' +
+    '<label class="f">Denomination</label><div class="denoms">' + DENOMS.map((d) => '<button data-denom="' + d + '" aria-pressed="' + (t.denom === d) + '">' + d + '¢</button>').join('') + '</div>' +
+    '<div style="margin-top:8px" class="mini-seg"><button data-mode="credits" aria-pressed="' + (t.mode !== 'direct') + '">Credit multiplier</button><button data-mode="direct" aria-pressed="' + (t.mode === 'direct') + '">Direct bet ($)</button></div>' +
+    (t.mode !== 'direct'
+      ? '<label class="f">Credits</label><div class="stepper"><button data-act="crm" aria-label="Fewer credits">−</button><input type="number" inputmode="numeric" min="1" step="1" data-f="credits" value="' + t.credits + '"><button data-act="crp" aria-label="More credits">+</button></div>'
+      : '<label class="f">Total bet ($)</label><input type="number" inputmode="decimal" min="0" step="0.01" data-f="direct" value="' + (t.directC / 100).toFixed(2) + '">') +
+    '<p class="note num">' + t.denom + '¢ × ' + cr + ' credits = <b>' + fmt(bet) + '</b> total bet' + (whole ? '' : ' <span class="note warn">(bet is not a whole number of credits)</span>') + ' · tier cost ' + fmt(tierCostC(t)) + '</p>' +
+    '<div class="grid2"><div><label class="f">Planned spins</label><input type="number" inputmode="numeric" min="1" step="1" data-f="spins" value="' + t.spins + '"></div>' +
+    '<div><label class="f">Walk at spin N</label><input type="number" inputmode="numeric" min="1" step="1" data-f="walkAt" value="' + t.walkAt + '"' + (t.walkOn ? '' : ' disabled') + '></div></div>' +
+    '<label class="switch"><input type="checkbox" data-f="walkOn"' + (t.walkOn ? ' checked' : '') + '> Walk if no recovering feature by spin N</label>' +
+    (t.walkOn ? '<div class="mini-seg"><button data-th="tier" aria-pressed="' + (t.threshold !== 'ladder') + '">Recover: tier cost</button><button data-th="ladder" aria-pressed="' + (t.threshold === 'ladder') + '">Recover: full ladder</button></div>' : '') +
+    '</div>';
+}
+function renderTiers() {
+  renderStratSelects();
+  const e = getEditing();
+  const list = $('tier-list');
+  if (!e) { list.innerHTML = '<p class="note">No strategy for this game yet. Tap New or load a starter.</p>'; $('strat-note').textContent = ''; renderLadderSum(); renderTemplates(); return; }
+  $('strat-note').textContent = (e.note || '') + (GAMES[e.game].id !== S.game ? '' : '');
+  list.innerHTML = e.tiers.map((t, i) => tierCardHTML(t, i, e.tiers.length)).join('');
+  bindTierCards(e);
+  renderLadderSum();
+  renderTemplates();
+}
+function bindTierCards(e) {
+  qa('#tier-list .tier').forEach((card) => {
+    const i = Number(card.dataset.i); const t = e.tiers[i];
+    qa('[data-denom]', card).forEach((b) => b.onclick = () => { t.denom = Number(b.dataset.denom); renderTiers(); });
+    qa('[data-mode]', card).forEach((b) => b.onclick = () => {
+      if (b.dataset.mode === 'direct' && t.mode !== 'direct') t.directC = t.credits * t.denom;
+      if (b.dataset.mode === 'credits' && t.mode === 'direct') t.credits = Math.max(1, Math.round(t.directC / t.denom));
+      t.mode = b.dataset.mode; renderTiers();
+    });
+    qa('[data-th]', card).forEach((b) => b.onclick = () => { t.threshold = b.dataset.th; renderTiers(); });
+    qa('[data-act]', card).forEach((b) => b.onclick = () => {
+      const a = b.dataset.act;
+      if (a === 'up' && i > 0) { [e.tiers[i - 1], e.tiers[i]] = [e.tiers[i], e.tiers[i - 1]]; }
+      if (a === 'down' && i < e.tiers.length - 1) { [e.tiers[i + 1], e.tiers[i]] = [e.tiers[i], e.tiers[i + 1]]; }
+      if (a === 'del' && e.tiers.length > 1) e.tiers.splice(i, 1);
+      if (a === 'crm') t.credits = Math.max(1, t.credits - 1);
+      if (a === 'crp') t.credits = t.credits + 1;
+      renderTiers();
+    });
+    qa('[data-f]', card).forEach((inp) => inp.onchange = () => {
+      const f = inp.dataset.f;
+      if (f === 'credits') t.credits = Math.max(1, Math.round(Number(inp.value) || 1));
+      if (f === 'direct') t.directC = Math.max(0, toC(inp.value));
+      if (f === 'spins') t.spins = Math.max(1, Math.round(Number(inp.value) || 1));
+      if (f === 'walkAt') t.walkAt = Math.max(1, Math.round(Number(inp.value) || 1));
+      if (f === 'walkOn') t.walkOn = inp.checked;
+      renderTiers();
+    });
+  });
+}
+function renderLadderSum() {
+  const e = getEditing();
+  const el = $('ladder-sum');
+  if (!e) { el.innerHTML = ''; return; }
+  const total = ladderCostC(e.tiers);
+  const rem = S.bankrollC - total;
+  el.className = 'sumbar' + (total > S.bankrollC ? ' over' : '');
+  el.innerHTML = '<div><b>' + e.tiers.length + '</b><span>tiers</span></div><div><b>' + fmt(total) + '</b><span>total ladder cost</span></div><div class="rem"><b>' + fmt(rem) + '</b><span>remaining of ' + fmt(S.bankrollC) + '</span></div>';
+  const parts = e.tiers.map((t, i) => 'T' + (i + 1) + ' ' + fmt(tierCostC(t))).join(' + ');
+  $('ladder-warn').textContent = parts + (total > S.bankrollC ? ' — ladder cost exceeds bankroll!' : '');
+  $('ladder-warn').className = 'note num' + (total > S.bankrollC ? ' warn' : '');
+}
+function renderTemplates() {
+  $('tpl-game').setAttribute('aria-pressed', !tplAll); $('tpl-all').setAttribute('aria-pressed', tplAll);
+  const list = STARTERS.filter((s) => tplAll || s.game === S.game);
+  $('tpl-list').innerHTML = list.map((s) => '<div class="titem"><div class="meta"><b>' + esc(s.name) + '</b><small>' + esc(GAMES[s.game].short) + ' · ' + s.tiers.length + ' tier' + (s.tiers.length > 1 ? 's' : '') + ' · ladder ' + fmt(ladderCostC(s.tiers)) + '</small><div class="small">' + esc(s.note) + '</div></div><button class="btn sm pri" data-load="' + s.id + '">Load</button></div>').join('') || '<p class="note">No starters for this game.</p>';
+  qa('[data-load]', $('tpl-list')).forEach((b) => b.onclick = () => loadStarter(b.dataset.load));
+}
+function loadStarter(id) {
+  const st = STARTERS.find((s) => s.id === id); if (!st) return;
+  let existing = S.strategies.find((s) => s.id === id);
+  if (!existing) { existing = clone(st); S.strategies.push(existing); }
+  if (S.game !== st.game) { S.game = st.game; qa('.seg [data-game]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.game === st.game)); }
+  S.selected[st.game] = id; editing = null; save(); renderAll(); toast('Loaded “' + st.name + '”');
+}
+function saveStrategy() {
+  const e = getEditing(); if (!e) return;
+  const idx = S.strategies.findIndex((s) => s.id === e.id);
+  if (idx >= 0) S.strategies[idx] = clone(e);
+  save(); toast('Saved “' + e.name + '”'); renderStratSelects();
+}
+function persistEdit() { // keep edits even without pressing save, so nothing is lost
+  const e = editing; if (!e) return;
+  const idx = S.strategies.findIndex((s) => s.id === e.id);
+  if (idx >= 0) { S.strategies[idx] = clone(e); save(); }
+}
+
+/* ask sheet */
+let askCb = null;
+function ask(title, msg, opts) {
+  opts = opts || {};
+  $('ask-title').textContent = title; $('ask-msg').textContent = msg;
+  $('ask-input-wrap').hidden = !opts.input;
+  if (opts.input) { $('ask-input').value = opts.value || ''; }
+  $('ask-ok').textContent = opts.ok || 'OK';
+  $('sheet-ask').hidden = false;
+  askCb = opts.cb;
+  if (opts.input) setTimeout(() => $('ask-input').focus(), 50);
+}
+function closeSheet(id) { $(id).hidden = true; }
+
+/* Run tab, lock banner, line-win & feature sheets, tags, game notes */
+'use strict';
+function leaveBandsHTML() {
+  const lb = GAMES.lots.leaveBands;
+  return '<h3>Your observed leave bands at $7.50 — not odds/RTP</h3><table class="leaveb"><tr><th>Band</th><th>Multiple</th><th>Dollars at $7.50</th></tr>' +
+    lb.map((b) => '<tr' + (b.walk ? ' class="walk"' : '') + '><td>' + b.name + '</td><td>' + b.mult + '</td><td>' + (b.range ? fmt(toC(b.range[0])) + '–' + fmt(toC(b.range[1])) : 'tagged meter') + '</td></tr>').join('') +
+    '</table><p class="note"><b>Walk signal: Houses $780+ / Major / Grand.</b></p><p class="note">Dead-chair discipline: <b>60 ugly</b> (warning) · <b>83 hard wall</b> (consider walking this chair).</p>';
+}
+function renderGameNotes() {
+  const g = G();
+  let h = '<h2>' + esc(g.name) + (g.home ? ' <span class="tag ok">home title</span>' : '') + '</h2>';
+  h += '<p class="note">' + esc(g.houseNote) + '</p>';
+  h += '<p class="note">Features: ' + g.features.map(esc).join(' · ') + '</p>';
+  h += '<p class="note">Houses: ' + g.houses.map((x) => HOUSE_LABEL[x]).join(', ') + ' · counters: Hats, Saws</p>';
+  if (g.id === 'lots') h += leaveBandsHTML();
+  else h += '<p class="note">More Puff is modeled separately: its own feature set, house behavior and meter tags. Lots of Puff leave bands and the 60/83 dead-chair rule are not applied here.</p>';
+  $('game-notes').innerHTML = h;
+  let i = '<h2>Lots of Puff vs More Puff</h2>';
+  i += '<h3>Huff n\' Lots of Puff (home title)</h3><p class="note">' + esc(GAMES.lots.houseNote) + ' Features: ' + GAMES.lots.features.join(', ') + '. Reported meter tags: 1¢ Minor $50, 2¢ Minor $100, 5¢ Minor $500, 25¢ Mini $250.</p>' + leaveBandsHTML();
+  i += '<h3>Huff n\' More Puff (separate title)</h3><p class="note">' + esc(GAMES.more.houseNote) + ' Features: ' + GAMES.more.features.join(', ') + '. Meter tags are set from the glass and stored separately from Lots of Puff.</p>';
+  $('info-games').innerHTML = i;
+}
+
+function renderRun() {
+  const ss = sess();
+  renderGameNotes();
+  const setup = $('setup-card'), run = $('runner-card');
+  if (!ss) {
+    setup.hidden = false; run.hidden = true; $('lock-area').innerHTML = '';
+    const st = currentStrategy();
+    $('setup-note').textContent = st ? '“' + st.name + '”: ' + st.tiers.length + ' tier(s), ladder cost ' + fmt(ladderCostC(st.tiers)) + ', starting ' + fmt(S.bankrollC) + '.' : 'Create a strategy first.';
+    $('btn-start').textContent = 'Start session';
+    $('btn-start').disabled = !st;
+    return;
+  }
+  if (ss.game !== S.game) {
+    setup.hidden = false; run.hidden = true; $('lock-area').innerHTML = '';
+    $('setup-note').textContent = 'A ' + GAMES[ss.game].short + ' session is in progress. Switch to ' + GAMES[ss.game].short + ' to continue it, or start a new ' + G().short + ' session (this ends the other one).';
+    $('btn-start').textContent = 'End other & start ' + G().short;
+    return;
+  }
+  setup.hidden = true; run.hidden = false;
+  const t = curTier(ss);
+  const done = tierSpinsDone(ss, ss.tierIdx);
+  $('runner-title').textContent = ss.strategyName;
+  let rt = 'Tier ' + (ss.tierIdx + 1) + ' of ' + ss.tiers.length + ': ' + t.denom + '¢ × ' + tierCredits(t) + ' = ' + fmt(tierBetC(t)) + ' · spin ' + done + ' / ' + t.spins + ' planned';
+  if (t.walkOn) rt += ' · walk at spin ' + t.walkAt + ' without recovering ' + (t.threshold === 'ladder' ? 'full ladder ' + fmt(ladderCostC(ss.tiers)) : 'tier cost ' + fmt(tierCostC(t)));
+  rt += ' · tier spent ' + fmt(done * tierBetC(t));
+  $('runner-tier').textContent = rt;
+  const locked = !!ss.lock;
+  for (const id of ['btn-spin', 'btn-line', 'btn-feature', 'btn-batch', 'btn-batch-go']) $(id).disabled = locked;
+  $('btn-undo').disabled = !ss.undo.length;
+  $('btn-nexttier').disabled = ss.tierIdx >= ss.tiers.length - 1;
+  renderLock(ss);
+  updateBatchNote();
+}
+function tierStatsForLock(ss, idx) {
+  const sp = ss.events.filter((e) => e.kind === 'spin' && e.tier === idx);
+  const spent = sp.reduce((s, e) => s + e.betC, 0);
+  const won = sp.reduce((s, e) => s + e.winC, 0);
+  let nf = 0; for (let i = sp.length - 1; i >= 0; i--) { if (sp[i].type === 'feature') break; nf++; }
+  return { spins: sp.length, spent, won, net: won - spent, blank: nf, features: sp.filter((e) => e.type === 'feature').length };
+}
+function renderLock(ss) {
+  const el = $('lock-area');
+  const ds = ss.game === 'lots' ? deadStreak(ss) : 0;
+  let h = '';
+  if (ss.lock) {
+    const k = ss.lock.kind; const ts = tierStatsForLock(ss, ss.tierIdx);
+    const t = curTier(ss);
+    const title = k === 'bank' ? 'BANKROLL LOW' : 'WALK';
+    let why = '';
+    if (k === 'walk') why = 'Walk rule: spin ' + t.walkAt + ' of tier ' + (ss.tierIdx + 1) + ' reached without a feature recovering the ' + (t.threshold === 'ladder' ? 'full ladder cost' : 'tier cost') + '.';
+    if (k === 'wall') why = '83 hard wall — consider walking this chair (' + ds + ' spins without a feature).';
+    if (k === 'bank') why = 'Bankroll ' + fmt(ss.bankC) + ' is below the active bet ' + fmt(tierBetC(t)) + '.';
+    h += '<div class="lockbanner" id="lock-banner" data-kind="' + k + '"><div class="walk">' + title + '</div><p>' + esc(why) + '</p>' +
+      '<p class="num">Tier spend ' + fmt(ts.spent) + ' · tier won ' + fmt(ts.won) + ' · tier net ' + fmtSigned(ts.net) + '<br>Spins in tier ' + ts.spins + ' · features ' + ts.features + ' · blank stretch ' + ts.blank + ' · bankroll ' + fmt(ss.bankC) + '</p>' +
+      '<div class="btns"><button class="btn" id="lk-walk">Walk away &amp; end session</button>' +
+      (ss.tierIdx < ss.tiers.length - 1 ? '<button class="btn" id="lk-next">Move to next tier</button>' : '') +
+      (k !== 'bank' ? '<button class="btn" id="lk-over">Override &amp; continue</button>' : '') + '</div>' +
+      (k !== 'bank' ? '<p class="small" style="color:inherit">Override is logged as non-compliant.</p>' : '') + '</div>';
+  } else if (ss.game === 'lots' && ds >= 60) {
+    h += '<div class="lockbanner amber" id="ugly-banner"><b>' + (ds >= 83 ? '83 hard wall — consider walking this chair' : '60 ugly — dead chair warning') + '</b><p class="num">' + ds + ' spins without a feature.</p></div>';
+  }
+  el.innerHTML = h;
+  if (ss.lock) {
+    $('lk-walk').onclick = () => { const r = endSession(true); renderAll(); showTab('log'); toast('Session ended — walked away'); };
+    if ($('lk-next')) $('lk-next').onclick = () => { moveNextTier(); renderAll(); };
+    if ($('lk-over')) $('lk-over').onclick = () => { overrideLock(); renderAll(); toast('Override logged (non-compliant)'); };
+  }
+}
+
+/* ---------- line win ---------- */
+let lineMode = 'credits';
+function openLine() {
+  const ss = sess(); if (!sessActive() || ss.lock) return;
+  const t = curTier(ss);
+  lineMode = 'credits'; $('lw-cr').setAttribute('aria-pressed', 'true'); $('lw-dl').setAttribute('aria-pressed', 'false');
+  $('line-val').value = '';
+  $('line-ctx').textContent = GAMES[ss.game].short + ' · tier ' + (ss.tierIdx + 1) + ' · ' + t.denom + '¢ denom · bet ' + fmt(tierBetC(t)) + '. Counts as a spin (bet deducted).';
+  updateLine(); $('sheet-line').hidden = false; setTimeout(() => $('line-val').focus(), 60);
+}
+function lineCents() {
+  const ss = sess(); const t = curTier(ss); const v = Number($('line-val').value) || 0;
+  if (lineMode === 'credits') return { cr: v, c: Math.round(v * t.denom) };
+  return { cr: t.denom ? Math.round(toC(v) / t.denom * 100) / 100 : 0, c: toC(v) };
+}
+function updateLine() { const x = lineCents(); $('line-cr').textContent = String(x.cr); $('line-dl').textContent = fmt(x.c); }
+
+/* ---------- feature sheet ---------- */
+let F = null;
+function blankFeature() {
+  return { feature: null, counts: { straw: 0, wood: 0, mansion: 0, palace: 0, hats: 0, saws: 0 }, meters: { mini: 0, minor: 0, major: 0, grand: 0 }, credits: 0 };
+}
+function openFeature() {
+  const ss = sess(); if (!sessActive() || ss.lock) return;
+  F = blankFeature();
+  const g = GAMES[ss.game]; const t = curTier(ss);
+  $('feat-title').textContent = 'Log feature · ' + g.short;
+  $('feat-ctx').textContent = 'Tier ' + (ss.tierIdx + 1) + ' · ' + t.denom + '¢ × ' + tierCredits(t) + ' = ' + fmt(tierBetC(t)) + ' bet. Feature counts as a spin (bet deducted). ' + g.houseNote;
+  $('feat-chips').innerHTML = g.features.map((f) => '<button data-feat="' + esc(f) + '" aria-pressed="false">' + esc(f) + '</button>').join('');
+  qa('[data-feat]').forEach((b) => b.onclick = () => { F.feature = b.dataset.feat; qa('[data-feat]').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
+  const keys = g.houses.concat(g.counters);
+  $('feat-houses').innerHTML = keys.map((k) => counterHTML('h', k, HOUSE_LABEL[k], k === 'palace' || k === 'mansion' || k === 'straw' || k === 'wood' ? '<svg width="26" height="30" aria-hidden="true"><use href="#h-' + k + '"/></svg>' : '')).join('') +
+    (g.id === 'more' ? '<p class="note">Palace: N/A on base More Puff.</p>' : '');
+  $('feat-meters').innerHTML = METERS.map((m) => {
+    const tag = S.tags[ss.game][t.denom][m];
+    return '<div class="counter meter meterrow"><div class="lab"><span>' + METER_LABEL[m] + '<small class="mv">' + (tag.c > 0 ? fmt(tag.c) : 'tag not set') + ' @ ' + t.denom + '¢</small><button class="linkbtn" data-edit-tag="' + m + '">Edit tag</button></span></div>' +
+      '<div class="stp"><button data-m="' + m + '" data-d="-1" aria-label="Fewer ' + METER_LABEL[m] + '">−</button><output id="cnt-m-' + m + '">0</output><button data-m="' + m + '" data-d="1" aria-label="More ' + METER_LABEL[m] + '">+</button></div></div>';
+  }).join('');
+  $('house-vals').innerHTML = g.houses.map((k) => '<div class="counter"><div class="lab">' + HOUSE_LABEL[k] + ' tile value</div><input type="number" inputmode="decimal" min="0" step="any" data-hv="' + k + '" value="' + (S.houseVals[ss.game][k] || 0) + '" aria-label="' + HOUSE_LABEL[k] + ' tile value × bet"></div>').join('');
+  $('house-help-note').textContent = 'Enter each tile’s value as a multiple of the total bet, in credits-of-bet (e.g., 2 = 2 × total bet). Credits = count × value × bet credits (' + tierCredits(t) + '). Leave 0 if unknown; or just type the credits shown on screen.';
+  qa('[data-hv]').forEach((inp) => inp.oninput = () => { S.houseVals[ss.game][inp.dataset.hv] = Math.max(0, Number(inp.value) || 0); save(); updateFeat(); });
+  qa('#feat-houses [data-h]').forEach((b) => b.onclick = () => { F.counts[b.dataset.h] = Math.max(0, F.counts[b.dataset.h] + Number(b.dataset.d)); $('cnt-h-' + b.dataset.h).textContent = F.counts[b.dataset.h]; updateFeat(); });
+  qa('#feat-meters [data-m]').forEach((b) => b.onclick = () => { F.meters[b.dataset.m] = Math.max(0, F.meters[b.dataset.m] + Number(b.dataset.d)); $('cnt-m-' + b.dataset.m).textContent = F.meters[b.dataset.m]; updateFeat(); });
+  qa('[data-edit-tag]').forEach((b) => b.onclick = () => { closeSheet('sheet-feature'); showTab('tags'); const inp = document.querySelector('[data-tag-dn="' + t.denom + '"][data-tag-m="' + b.dataset.editTag + '"]'); if (inp) { inp.focus(); inp.scrollIntoView({ block: 'center' }); } });
+  $('feat-credits').value = '0'; $('feat-dollars').value = '';
+  updateFeat();
+  $('sheet-feature').hidden = false;
+}
+function counterHTML(p, k, label, icon) {
+  return '<div class="counter"><div class="lab">' + icon + '<span>' + label + '</span></div><div class="stp"><button data-' + p + '="' + k + '" data-d="-1" aria-label="Fewer ' + label + '">−</button><output id="cnt-' + p + '-' + k + '">0</output><button data-' + p + '="' + k + '" data-d="1" aria-label="More ' + label + '">+</button></div></div>';
+}
+function houseHelperCredits() {
+  const ss = sess(); const t = curTier(ss); const g = GAMES[ss.game];
+  let cr = 0; for (const k of g.houses) cr += F.counts[k] * (S.houseVals[ss.game][k] || 0) * tierCredits(t);
+  return cr;
+}
+function featureCalc() {
+  const ss = sess(); const t = curTier(ss);
+  const creditsC = Math.round(F.credits * t.denom);
+  let metersC = 0; const mparts = [];
+  for (const m of METERS) if (F.meters[m] > 0) { const v = S.tags[ss.game][t.denom][m].c; metersC += F.meters[m] * v; mparts.push(F.meters[m] + '× ' + METER_LABEL[m] + ' ' + fmt(v)); }
+  const winC = creditsC + metersC;
+  const bet = tierBetC(t);
+  const tc = tierCostC(t), lc = ladderCostC(ss.tiers);
+  return { creditsC, metersC, mparts, winC, bet, mult: multiple(winC, bet), tc, lc, recT: winC >= tc, recL: winC >= lc };
+}
+function lotsBand(calc, meters, game) {
+  if (game !== 'lots') return null;
+  if (meters.major > 0 || meters.grand > 0) return { walk: true, label: 'Walk signal: Houses $780+ / Major / Grand (' + (meters.grand > 0 ? 'Grand' : 'Major') + ')' };
+  if (calc.winC >= 78000) return { walk: true, label: 'Walk signal: Houses $780+ / Major / Grand' };
+  const x = calc.mult;
+  let band = null;
+  if (x >= 104 && x <= 112.99) band = 'Mid-high ~104–112×';
+  else if (x >= 64 && x <= 74.99) band = 'Mid ~64–74×';
+  else if (x >= 39 && x <= 46.99) band = 'Low-mid ~39–46×';
+  else if (x >= 4 && x <= 15.99) band = 'Low ~4–15×';
+  return band ? { walk: false, label: 'Observed $7.50 band: ' + band } : null;
+}
+function recBadge(ok, label, winC, target) {
+  return '<span class="tag ' + (ok ? 'ok' : 'ex') + '">' + label + ': ' + (ok ? 'RECOVERED' : 'SHORT ' + fmt(target - winC)) + '</span>';
+}
+function updateFeat() {
+  const ss = sess(); const t = curTier(ss);
+  const c = featureCalc();
+  const helper = houseHelperCredits();
+  $('house-help-out').textContent = 'Helper estimate: ' + (Math.round(helper * 100) / 100) + ' credits = ' + fmt(Math.round(helper * t.denom));
+  let h = '<div class="ln"><span>Feature credits ' + (Math.round(F.credits * 100) / 100) + ' × ' + t.denom + '¢</span><b>' + fmt(c.creditsC) + '</b></div>';
+  h += '<div class="ln"><span>Meters hit' + (c.mparts.length ? ' (' + esc(c.mparts.join(', ')) + ')' : '') + '</span><b>' + fmt(c.metersC) + '</b></div>';
+  h += '<div class="ln"><span><b>Total win</b></span><span><span class="big" id="calc-win">' + fmt(c.winC) + '</span><span class="mult" id="calc-mult">' + fmtX(c.mult) + '</span></span></div>';
+  h += '<div class="ln"><span>Bet</span><b>' + fmt(c.bet) + '</b></div>';
+  h += '<div class="badges" id="calc-badges">' + recBadge(c.recT, 'Tier cost ' + fmt(c.tc), c.winC, c.tc) + recBadge(c.recL, 'Full ladder ' + fmt(c.lc), c.winC, c.lc);
+  const band = lotsBand(c, F.meters, ss.game);
+  if (band) h += '<span class="tag ' + (band.walk ? 'bad' : 'warn') + '" id="calc-band">' + esc(band.label) + '</span>';
+  h += '</div>';
+  $('feat-calc').innerHTML = h;
+}
+
+/* ---------- tags ---------- */
+function renderTags() {
+  const g = G();
+  $('tags-title').textContent = 'Meter tags · ' + g.short;
+  $('tags-note').textContent = g.tagNote;
+  let h = '<tr><th>Denom</th>' + METERS.map((m) => '<th>' + METER_LABEL[m] + '</th>').join('') + '</tr>';
+  for (const dn of DENOMS) {
+    h += '<tr><td>' + dn + '¢</td>' + METERS.map((m) => {
+      const tag = S.tags[g.id][dn][m];
+      const badge = tag.src === 'reported' ? '<span class="tag rep">Reported</span>' : tag.src === 'edited' ? '<span class="tag ok">Edited</span>' : '<span class="tag ex">' + (g.id === 'lots' ? 'Example / Edit from glass' : 'Set from glass') + '</span>';
+      return '<td class="cell"><input type="number" inputmode="decimal" min="0" step="0.01" data-tag-dn="' + dn + '" data-tag-m="' + m + '" value="' + (tag.c ? (tag.c / 100).toFixed(2) : '') + '" placeholder="$0" aria-label="' + dn + '¢ ' + METER_LABEL[m] + ' tag dollars">' + badge + '</td>';
+    }).join('') + '</tr>';
+  }
+  $('tags-table').innerHTML = h;
+  qa('[data-tag-dn]').forEach((inp) => inp.onchange = () => {
+    const dn = inp.dataset.tagDn, m = inp.dataset.tagM;
+    S.tags[S.game][dn][m] = { c: Math.max(0, toC(inp.value)), src: 'edited' };
+    S.tagsUpdated[S.game] = new Date().toISOString();
+    save(); setTimeout(() => { renderTags(); toast('Tag saved'); }, 0);
+  });
+  const u = S.tagsUpdated[g.id];
+  $('tags-updated').textContent = 'Last updated: ' + (u ? new Date(u).toLocaleString() : 'never (starting values)');
+}
+
+function updateBatchNote() {
+  const ss = sess(); if (!sessActive()) return;
+  const t = curTier(ss); const done = tierSpinsDone(ss, ss.tierIdx);
+  let s = '';
+  if (t.walkOn && !ss.walkCleared[ss.tierIdx] && !tierHadRecoveringFeature(ss, ss.tierIdx)) s += 'Stops at walk-rule spin ' + t.walkAt + ' (' + Math.max(0, t.walkAt - done) + ' left). ';
+  if (ss.game === 'lots' && S.hardWallLock && !ss.wallCleared) s += 'Stops at 83 hard wall (' + Math.max(0, 83 - deadStreak(ss)) + ' left). ';
+  $('batch-note').textContent = s || 'No stop rule ahead in this tier.';
+}
+
+/* Log, exports, celebration overlay, event wiring, init */
+'use strict';
+let logView = null; // history session being viewed, or null = current/latest
+
+function viewedSession() {
+  if (logView) { const h = S.history.find((x) => x.id === logView); if (h) return h; }
+  if (S.session) return S.session;
+  return S.history[0] || null;
+}
+function fmtTime(iso) { const d = new Date(iso); return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }); }
+function renderLog() {
+  const ss = viewedSession();
+  const stats = $('log-stats');
+  if (!ss) {
+    $('log-scope').textContent = 'No sessions yet.'; stats.innerHTML = ''; $('log-fbt').innerHTML = ''; $('log-comp').innerHTML = ''; $('log-list').innerHTML = '';
+  } else {
+    const m = summarize(ss);
+    $('log-scope').innerHTML = '<b>' + esc(ss.strategyName) + '</b> · ' + esc(GAMES[ss.game].name) + ' · ' + new Date(ss.startedAt).toLocaleString() + (ss.ended ? ' · ended' : ' · in progress') + (logView ? ' <button class="linkbtn" id="log-back">Show current</button>' : '');
+    if ($('log-back')) $('log-back').onclick = () => { logView = null; renderLog(); };
+    stats.innerHTML = [['Total coin-in', fmt(m.coinInC)], ['Total won', fmt(m.wonC)], ['Net', fmtSigned(m.netC)], ['Spins', m.spins], ['Features', m.features], ['Bankroll', fmt(m.endC)],
+      ['Longest blank (no win)', m.longestNoWin], ['Longest blank (no feature)', m.longestNoFeature], ['Start', fmt(m.startC)]]
+      .map((x) => '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
+    $('log-fbt').innerHTML = '<table class="leaveb"><tr><th>Tier</th><th>Bet</th><th>Spins</th><th>Features</th><th>Feature wins</th><th>Best ×</th></tr>' +
+      m.byTier.map((b) => '<tr><td>' + b.tier + (b.recovered ? ' ✓' : '') + '</td><td>' + fmt(b.betC) + '</td><td>' + b.spins + '</td><td>' + b.features + '</td><td>' + fmt(b.featureWinC) + '</td><td>' + (b.bestMult ? fmtX(b.bestMult) : '—') + '</td></tr>').join('') + '</table><p class="small">✓ = a feature recovered that tier’s cost.</p>';
+    $('log-comp').innerHTML = '<p class="note num">Stop rules hit: ' + m.locks + ' · compliant decisions (walked / moved tier): ' + m.compliant + ' · overrides (non-compliant): ' + m.overrides + '</p>' +
+      ((ss.compliance || []).map((c) => '<div class="note">' + fmtTime(c.ts) + ' · tier ' + (c.tier + 1) + ' · ' + esc(c.lock) + ' → ' + esc(c.action) + ' ' + (c.compliant ? '<span class="tag ok">compliant</span>' : '<span class="tag bad">non-compliant</span>') + '</div>').join('') || '<p class="small">No stop-rule decisions yet.</p>');
+    const evs = ss.events.slice().reverse();
+    $('log-list').innerHTML = evs.map((e) => {
+      let what = '', w = '';
+      if (e.kind === 'spin') {
+        what = 'T' + (e.tier + 1) + ' spin ' + e.tierSpin + ' · ' + fmt(e.betC) + ' · ' + (e.type === 'feature' ? 'FEATURE ' + esc(e.feature || '') : e.type === 'line' ? 'Line win' : 'Blank') + (e.batch ? ' (batch)' : '');
+        if (e.type === 'feature') what += ' · ' + fmtX(e.mult || 0) + (e.recoveredTier ? ' · tier recovered' : '');
+        w = (e.winC ? '+' + fmt(e.winC) : '—') + '<br><span class="t">' + fmt(e.bankC) + '</span>';
+      } else if (e.kind === 'start') { what = 'Session start · bankroll ' + fmt(e.startC); }
+      else if (e.kind === 'lock') { what = 'STOP · ' + (e.lock === 'walk' ? 'walk rule' : e.lock === 'wall' ? '83 hard wall' : 'bankroll below bet') + ' (tier ' + (e.tier + 1) + ')'; }
+      else if (e.kind === 'decision') { what = 'Decision · ' + esc(e.action) + (e.compliant === false ? ' (non-compliant)' : e.compliant ? ' (compliant)' : ''); }
+      else if (e.kind === 'end') { what = 'Session end' + (e.walkAway ? ' · walked away' : ''); }
+      return '<li class="' + (e.type === 'feature' ? 'feature' : '') + '"><div>' + what + '<br><span class="t">' + fmtTime(e.ts) + ' · ' + esc(GAMES[e.game].short) + '</span></div><div class="w num">' + w + '</div>' +
+        (e.type === 'feature' ? '<button class="btn sm replay" data-replay="' + e.id + '">Replay celebration</button>' : '') + '</li>';
+    }).join('');
+    qa('[data-replay]').forEach((b) => b.onclick = () => { const e = ss.events.find((x) => x.id === b.dataset.replay); if (e) celebrate(e, ss); });
+  }
+  $('history-list').innerHTML = S.history.map((h) => '<div class="titem"><div class="meta"><b>' + esc(h.strategyName) + '</b><small>' + esc(GAMES[h.game].short) + ' · ' + new Date(h.startedAt).toLocaleString() + ' · net ' + fmtSigned(h.summary.netC) + ' · ' + h.summary.spins + ' spins</small></div><button class="btn sm" data-hist="' + h.id + '">View</button></div>').join('') || '<p class="note">Completed sessions appear here.</p>';
+  qa('[data-hist]').forEach((b) => b.onclick = () => { logView = b.dataset.hist; renderLog(); window.scrollTo(0, 0); });
+}
+
+function exportText(ss) {
+  const m = summarize(ss);
+  const L = [];
+  L.push('Huff N\' Puff Tier Ladder — session export');
+  L.push('Study and logging tool only — not real-money gambling. No odds or RTP claims.');
+  L.push('Game: ' + GAMES[ss.game].name);
+  L.push('Strategy: ' + ss.strategyName);
+  L.push('Started: ' + new Date(ss.startedAt).toLocaleString() + (ss.endedAt ? '  Ended: ' + new Date(ss.endedAt).toLocaleString() : ''));
+  L.push('Starting bankroll: ' + fmt(ss.startC) + '  Ending bankroll: ' + fmt(ss.bankC));
+  ss.tiers.forEach((t, i) => L.push('Tier ' + (i + 1) + ': ' + t.denom + '¢ × ' + tierCredits(t) + ' = ' + fmt(tierBetC(t)) + ', planned ' + t.spins + (t.walkOn ? ', walk at ' + t.walkAt + ' unless ' + (t.threshold === 'ladder' ? 'ladder' : 'tier') + ' cost recovered' : '')));
+  L.push('');
+  L.push('SUMMARY');
+  L.push('Spins: ' + m.spins);
+  L.push('Total coin-in: ' + fmt(m.coinInC));
+  L.push('Total won: ' + fmt(m.wonC));
+  L.push('Net: ' + fmtSigned(m.netC));
+  L.push('Features: ' + m.features);
+  m.byTier.forEach((b) => L.push('  Tier ' + b.tier + ': ' + b.features + ' feature(s), ' + b.spins + ' spins, feature wins ' + fmt(b.featureWinC)));
+  L.push('Longest blank stretch (no win): ' + m.longestNoWin);
+  L.push('Longest blank stretch (no feature): ' + m.longestNoFeature);
+  L.push('Walk-rule compliance: ' + m.locks + ' stop(s), ' + m.compliant + ' compliant, ' + m.overrides + ' override(s)');
+  L.push('');
+  L.push('EVENTS');
+  for (const e of ss.events) {
+    let s = new Date(e.ts).toLocaleString() + ' | ' + GAMES[e.game].short + ' | T' + (e.tier + 1);
+    if (e.kind === 'spin') {
+      s += ' | bet ' + fmt(e.betC) + ' | ' + (e.type === 'feature' ? 'feature ' + (e.feature || '') : e.type) + ' | win ' + fmt(e.winC);
+      if (e.type === 'feature') s += ' | ' + fmtX(e.mult || 0) + ' | tier ' + (e.recoveredTier ? 'recovered' : 'short') + ' | ladder ' + (e.recoveredLadder ? 'recovered' : 'short');
+    } else s += ' | ' + e.kind + (e.lock ? ' ' + e.lock : '') + (e.action ? ' ' + e.action : '');
+    s += ' | bankroll ' + fmt(e.bankC);
+    L.push(s);
+  }
+  return L.join('\n');
+}
+function exportJSON(ss) {
+  const o = clone(ss); delete o.undo;
+  return JSON.stringify({ app: 'huff-puff-tier-ladder', disclaimer: 'Study and logging tool only — not real-money gambling. No odds or RTP claims.', exportedAt: new Date().toISOString(), session: o, summary: summarize(ss), meterTags: S.tags[ss.game] }, null, 2);
+}
+function download(name, text, type) {
+  try {
+    const blob = new Blob([text], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  } catch (e) { toast('Download not available — use Copy'); }
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast('Copied'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copied'); } catch (x) { toast('Copy failed'); } ta.remove(); }
+}
+
+/* ---------- celebration ---------- */
+let celeRAF = 0, celeTimers = [];
+const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function celeLevel(mult) { return mult >= 100 ? 2 : mult >= 40 ? 1 : 0; }
+function celebrate(e, ss) {
+  const cele = $('cele');
+  const g = GAMES[ss.game];
+  const mult = e.mult != null ? e.mult : multiple(e.winC, e.betC);
+  const lvl = celeLevel(mult);
+  cele.className = 'cele lvl' + lvl; cele.dataset.level = String(lvl); cele.hidden = false;
+  $('cele-name').textContent = (e.feature || 'Feature') + ' · ' + g.short;
+  const counts = e.counts || {};
+  $('cele-houses').innerHTML = g.houses.map((k) => '<div class="h" data-house="' + k + '"><svg aria-hidden="true"><use href="#h-' + k + '"/></svg><span>' + HOUSE_LABEL[k] + '</span><em>×' + (counts[k] || 0) + '</em></div>').join('');
+  celeTimers.forEach(clearTimeout); celeTimers = [];
+  const hs = qa('#cele-houses .h');
+  hs.forEach((h, i) => celeTimers.push(setTimeout(() => h.classList.add('show'), reduced() ? 0 : 250 + i * (lvl === 2 ? 380 : 300))));
+  // floating badges
+  const fl = $('cele-float'); fl.innerHTML = '';
+  const badges = [];
+  for (const m of METERS) for (let i = 0; i < ((e.meters || {})[m] || 0); i++) badges.push(['meter', METER_LABEL[m].toUpperCase()]);
+  for (let i = 0; i < Math.min(counts.hats || 0, 6); i++) badges.push(['hat', 'HAT']);
+  for (let i = 0; i < Math.min(counts.saws || 0, 6); i++) badges.push(['hat', 'SAW']);
+  const coins = [6, 12, 22][lvl];
+  for (let i = 0; i < coins; i++) badges.push(['coin', '$']);
+  badges.forEach((b, i) => {
+    const s = document.createElement('span'); s.className = 'fb ' + b[0]; s.textContent = b[1];
+    const side = i % 2 === 0;
+    s.style.left = side ? (1 + Math.random() * 15) + '%' : (84 + Math.random() * 14) + '%';
+    s.style.animationDuration = (3 + Math.random() * 2.5) + 's';
+    s.style.animationDelay = (Math.random() * 1.5) + 's';
+    fl.appendChild(s);
+  });
+  // roll-up
+  const amt = $('cele-amt'); const target = e.winC;
+  $('cele-mult').textContent = fmtX(mult);
+  if (reduced()) amt.textContent = fmt(target);
+  else {
+    const t0 = performance.now(), dur = [700, 1100, 1600][lvl];
+    const tick = (now) => { const p = Math.min(1, (now - t0) / dur); amt.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1 && !cele.hidden) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  $('cele-rec').innerHTML = (e.recoveredTier != null ? recBadge(e.recoveredTier, 'Tier cost', e.winC, e.tierCostC != null ? e.tierCostC : 0) : '') +
+    (e.recoveredLadder != null ? recBadge(e.recoveredLadder, 'Full ladder', e.winC, e.ladderCostC != null ? e.ladderCostC : 0) : '') +
+    (e.bandLabel ? '<span class="tag ' + (e.bandWalk ? 'bad' : 'warn') + '">' + esc(e.bandLabel) + '</span>' : '');
+  particles(lvl);
+  cele.classList.add('fshake'); setTimeout(() => cele.classList.remove('fshake'), 450);
+}
+function particles(lvl) {
+  const cv = $('cele-canvas'); const ctx = cv.getContext('2d');
+  cancelAnimationFrame(celeRAF);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (reduced()) { ctx.clearRect(0, 0, W, H); return; }
+  const colors = ['#F2D27A', '#E39B2B', '#D4A437', '#FFF1B8', '#C75E3C', '#6FA85A'];
+  let ps = [];
+  const burst = (n) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * (6 + lvl * 3); ps.push({ x: W / 2, y: H * 0.45, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, r: 3 + Math.random() * 4, c: colors[i % colors.length], life: 1, coin: Math.random() < .5 }); } };
+  burst([40, 90, 150][lvl]);
+  const waves = lvl === 2 ? 3 : lvl === 1 ? 2 : 1;
+  for (let w = 1; w < waves; w++) celeTimers.push(setTimeout(() => burst(lvl === 2 ? 120 : 60), w * 650));
+  const start = performance.now();
+  const frame = (now) => {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of ps) { p.vy += 0.16; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.life -= 0.008; ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.c; ctx.beginPath(); if (p.coin) ctx.ellipse(p.x, p.y, p.r, p.r * (0.5 + 0.5 * Math.abs(Math.sin(now / 120 + p.r))), 0, 0, Math.PI * 2); else ctx.rect(p.x, p.y, p.r, p.r * 1.6); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    ps = ps.filter((p) => p.life > 0 && p.y < H + 20);
+    if (!$('cele').hidden && (ps.length || now - start < waves * 650 + 100)) celeRAF = requestAnimationFrame(frame);
+  };
+  celeRAF = requestAnimationFrame(frame);
+}
+function closeCele() { $('cele').hidden = true; cancelAnimationFrame(celeRAF); celeTimers.forEach(clearTimeout); }
+
+/* ---------- render all ---------- */
+function renderAll() {
+  persistEdit();
+  applyTheme();
+  renderStatus(); renderBankPresets(); renderTiers(); renderRun(); renderTags();
+  if (curTab === 'log') renderLog();
+  $('opt-hardwall').checked = !!S.hardWallLock;
+}
+
+/* ---------- wiring ---------- */
+function ripple(btn, ev) {
+  btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse');
+  const r = btn.getBoundingClientRect();
+  const s = document.createElement('span'); s.className = 'ripple';
+  const size = Math.max(r.width, r.height);
+  s.style.width = s.style.height = size + 'px';
+  const x = (ev && ev.clientX ? ev.clientX - r.left : r.width / 2) - size / 2;
+  const y = (ev && ev.clientY ? ev.clientY - r.top : r.height / 2) - size / 2;
+  s.style.left = x + 'px'; s.style.top = y + 'px';
+  btn.appendChild(s); setTimeout(() => s.remove(), 550);
+}
+function haptic() { try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {} }
+
+function wire() {
+  qa('.seg [data-game]').forEach((b) => b.onclick = () => setGame(b.dataset.game));
+  qa('.tabs button').forEach((b) => b.onclick = () => showTab(b.dataset.go));
+  qa('[data-close]').forEach((b) => b.onclick = () => closeSheet(b.dataset.close));
+  qa('.sheet').forEach((s) => s.addEventListener('click', (e) => { if (e.target === s) s.hidden = true; }));
+  $('ask-ok').onclick = () => { const cb = askCb; const v = $('ask-input').value; closeSheet('sheet-ask'); if (cb) cb(v); };
+
+  // tiers
+  $('strat-select').onchange = (e) => { persistEdit(); S.selected[S.game] = e.target.value; editing = null; save(); renderAll(); };
+  $('run-strat').onchange = (e) => { S.selected[S.game] = e.target.value; editing = null; save(); renderAll(); };
+  $('btn-save').onclick = () => { persistEdit(); saveStrategy(); };
+  $('btn-addtier').onclick = () => { const e = getEditing(); if (!e) return; if (e.tiers.length >= 6) { toast('Maximum 6 tiers'); return; } e.tiers.push(clone(e.tiers[e.tiers.length - 1])); persistEdit(); renderTiers(); };
+  $('btn-new').onclick = () => ask('New strategy', 'Name for the new ' + G().short + ' strategy:', { input: true, value: 'My ladder', cb: (v) => {
+    const s = { id: uid('st'), name: (v || 'My ladder').trim(), game: S.game, note: '', tiers: [tier(1, 75, 10, 10)] };
+    S.strategies.push(s); S.selected[S.game] = s.id; editing = null; save(); renderAll(); } });
+  $('btn-dup').onclick = () => { const e = getEditing(); if (!e) return; persistEdit(); const s = clone(e); s.id = uid('st'); s.name = e.name + ' copy'; s.starter = false; S.strategies.push(s); S.selected[S.game] = s.id; editing = null; save(); renderAll(); toast('Duplicated'); };
+  $('btn-rename').onclick = () => { const e = getEditing(); if (!e) return; ask('Rename strategy', 'New name:', { input: true, value: e.name, cb: (v) => { if (v && v.trim()) { e.name = v.trim(); persistEdit(); save(); renderAll(); } } }); };
+  $('btn-del').onclick = () => { const e = getEditing(); if (!e) return; ask('Delete strategy', 'Delete “' + e.name + '”? (Restore starters brings back starter templates.)', { ok: 'Delete', cb: () => { S.strategies = S.strategies.filter((s) => s.id !== e.id); editing = null; save(); renderAll(); } }); };
+  $('tpl-game').onclick = () => { tplAll = false; renderTemplates(); };
+  $('tpl-all').onclick = () => { tplAll = true; renderTemplates(); };
+  $('btn-restore').onclick = () => ask('Restore starters', 'Reset the three starter templates to their original tiers?', { cb: () => {
+    for (const st of STARTERS) { const i = S.strategies.findIndex((s) => s.id === st.id); if (i >= 0) S.strategies[i] = clone(st); else S.strategies.push(clone(st)); }
+    editing = null; save(); renderAll(); toast('Starters restored'); } });
+  for (const id of ['bank-custom-tiers', 'bank-custom-run']) $(id).onchange = (e) => { const v = Number(e.target.value); if (v >= 0) { S.bankrollC = toC(v); save(); renderBankPresets(); renderLadderSum(); renderStatus(); renderRun(); } };
+
+  // run
+  $('btn-start').onclick = () => {
+    const st = currentStrategy(); if (!st) return;
+    const go = () => { persistEdit(); const s2 = currentStrategy(); startSession(S.game, clone(s2), S.bankrollC); renderAll(); };
+    if (sessActive() && sess().game !== S.game) { endSession(false); go(); } else go();
+  };
+  $('btn-spin').onclick = (ev) => { ripple($('btn-spin'), ev); haptic(); doBlank(); renderAll(); };
+  $('btn-line').onclick = openLine;
+  $('lw-cr').onclick = () => { lineMode = 'credits'; $('lw-cr').setAttribute('aria-pressed', 'true'); $('lw-dl').setAttribute('aria-pressed', 'false'); updateLine(); };
+  $('lw-dl').onclick = () => { lineMode = 'dollars'; $('lw-cr').setAttribute('aria-pressed', 'false'); $('lw-dl').setAttribute('aria-pressed', 'true'); updateLine(); };
+  $('line-val').oninput = updateLine;
+  $('btn-line-save').onclick = () => { doLine(lineCents().c); closeSheet('sheet-line'); renderAll(); };
+  $('btn-feature').onclick = openFeature;
+  $('feat-credits').oninput = () => { const ss = sess(); F.credits = Math.max(0, Number($('feat-credits').value) || 0); $('feat-dollars').value = F.credits ? (Math.round(F.credits * curTier(ss).denom) / 100).toFixed(2) : ''; updateFeat(); };
+  $('feat-dollars').oninput = () => { const ss = sess(); const d = toC($('feat-dollars').value); F.credits = curTier(ss).denom ? d / curTier(ss).denom : 0; $('feat-credits').value = String(Math.round(F.credits * 100) / 100); updateFeat(); };
+  $('btn-use-house').onclick = () => { const ss = sess(); F.credits = houseHelperCredits(); $('feat-credits').value = String(Math.round(F.credits * 100) / 100); $('feat-dollars').value = (Math.round(F.credits * curTier(ss).denom) / 100).toFixed(2); updateFeat(); };
+  $('btn-feat-save').onclick = () => {
+    const ss = sess(); if (!ss) return;
+    const c = featureCalc();
+    const band = lotsBand(c, F.meters, ss.game);
+    const e = doFeature({ type: 'feature', feature: F.feature || 'Custom', counts: clone(F.counts), meters: clone(F.meters), credits: F.credits, creditsC: c.creditsC, metersC: c.metersC,
+      winC: c.winC, tierCostC: c.tc, ladderCostC: c.lc, bandLabel: band ? band.label : null, bandWalk: band ? band.walk : false });
+    closeSheet('sheet-feature'); haptic(); renderAll();
+    if (e) celebrate(e, sess());
+  };
+  $('btn-batch').onclick = () => { $('batch-panel').hidden = !$('batch-panel').hidden; updateBatchNote(); };
+  let bwMode = 'credits';
+  $('bw-cr').onclick = () => { bwMode = 'credits'; $('bw-cr').setAttribute('aria-pressed', 'true'); $('bw-dl').setAttribute('aria-pressed', 'false'); };
+  $('bw-dl').onclick = () => { bwMode = 'dollars'; $('bw-cr').setAttribute('aria-pressed', 'false'); $('bw-dl').setAttribute('aria-pressed', 'true'); };
+  qa('#batch-quick button').forEach((b) => b.onclick = () => { $('batch-n').value = b.dataset.n; });
+  $('btn-batch-go').onclick = () => {
+    const ss = sess(); if (!sessActive()) return;
+    const n = Math.max(1, Math.floor(Number($('batch-n').value) || 1));
+    const v = Number($('batch-win').value) || 0;
+    const winC = bwMode === 'credits' ? Math.round(v * curTier(ss).denom) : toC(v);
+    const r = doBatch(n, winC);
+    renderAll();
+    toast('Batch: ' + r.done + ' of ' + n + ' spins' + (r.stopped ? ' — stopped at a stop rule' : ''));
+  };
+  $('btn-undo').onclick = () => { if (undoLast()) { renderAll(); toast('Last action undone'); } };
+  $('btn-nexttier').onclick = () => { if (moveNextTier()) renderAll(); };
+  $('btn-end').onclick = () => ask('End session', 'End this session and move it to history?', { ok: 'End', cb: () => { endSession(false); renderAll(); showTab('log'); } });
+  $('btn-preview').onclick = () => {
+    const ss = sess(); const game = ss ? ss.game : S.game;
+    const bet = ss ? tierBetC(curTier(ss)) : 750;
+    const demo = { feature: 'Preview', winC: bet * 120, betC: bet, mult: 120, counts: { straw: 2, wood: 2, mansion: 1, palace: 1, hats: 3, saws: 1 }, meters: { grand: 0 }, recoveredTier: true, recoveredLadder: true, tierCostC: bet * 120, ladderCostC: bet * 120 };
+    celebrate(demo, { game });
+  };
+  $('cele').addEventListener('click', closeCele);
+
+  // tags
+  $('btn-reset-tags').onclick = () => ask('Reset game tags', 'Reset ' + G().short + ' meter tags to starting values? The other game is not affected.', { ok: 'Reset', cb: () => { S.tags[S.game] = G()['defaultTags'](); S.tagsUpdated[S.game] = null; save(); renderTags(); toast('Tags reset'); } });
+
+  // log exports
+  const need = () => { const ss = viewedSession(); if (!ss) toast('No session to export'); return ss; };
+  $('btn-copy-txt').onclick = () => { const ss = need(); if (ss) { const t = exportText(ss); $('export-preview').hidden = false; $('export-preview').textContent = t; copyText(t); } };
+  $('btn-copy-json').onclick = () => { const ss = need(); if (ss) { const t = exportJSON(ss); $('export-preview').hidden = false; $('export-preview').textContent = t; copyText(t); } };
+  $('btn-dl-txt').onclick = () => { const ss = need(); if (ss) download('tier-ladder-' + ss.id + '.txt', exportText(ss), 'text/plain'); };
+  $('btn-dl-json').onclick = () => { const ss = need(); if (ss) download('tier-ladder-' + ss.id + '.json', exportJSON(ss), 'application/json'); };
+
+  // info
+  qa('#theme-seg button').forEach((b) => b.onclick = () => { S.theme = b.dataset.themeSet; save(); applyTheme(); });
+  $('opt-hardwall').onchange = (e) => { S.hardWallLock = e.target.checked; if (sessActive()) refreshLock(sess()); save(); renderAll(); };
+}
+
+applyTheme();
+wire();
+renderAll();
+
+</script>
+</body>
+</html>

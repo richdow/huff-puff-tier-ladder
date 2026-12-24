@@ -1,0 +1,5 @@
+src/
+build.mjs
+test_*.mjs
+shots/
+node_modules/

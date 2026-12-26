@@ -12,6 +12,11 @@ It is one self-contained \`index.html\` with no external fonts, images, scripts 
 3. Tap **Add to Home Screen**, then **Add**.
 4. Open it from the new icon. After the first load it works offline.
 
+## Look and feel
+The app opens in a **dark, casino-floor theme** by default, designed for dim lighting. Switch between **Auto / Light / Dark** on the **Info** tab; your choice is remembered. The accent color shifts with the game: burnished gold for Lots of Puff, warm copper for More Puff.
+
+The status card shows **Tier spins** (with the walk-stop notch) and, on Lots of Puff, the **Chair streak** (with 60 ugly / 83 hard wall markers) as two separate readouts. When a walk rule, the 83 hard wall, or a low bankroll stops play, a decision sheet opens with stat tiles and the walk / next tier / override choices. Closing it leaves a compact lock bar with **Open Walk Decision**; spins stay locked until you decide.
+
 ## Tabs
 - **Tiers**: build 1–6 tiers (denomination 1¢/2¢/5¢/10¢/25¢, credit multiplier or direct dollar bet, planned spins, optional "walk if no recovering feature by spin N" rule with tier-cost or full-ladder recovery). Shows the live ladder cost and the bankroll left. Save, load, duplicate, rename and delete named strategies.
 - **Run**: declare a starting bankroll ($200–$600 presets or custom), start a session, then log spins: **Spin · Blank / $0**, **Line win**, **Batch of N**, or **Log feature**. Batches stop exactly at a walk-rule spin (and at the 83 hard wall on Lots of Puff). When a stop is reached, a **WALK** banner locks the spin buttons and offers *Walk away & end session*, *Move to next tier*, or *Override & continue* (logged as non-compliant). **Undo last action** is available.

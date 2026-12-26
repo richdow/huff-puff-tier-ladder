@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="auto">
+<html lang="en" data-theme="dark" data-game="lots">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tier Ladder">
-<meta name="theme-color" content="#8B5A2B">
+<meta name="theme-color" content="#1A120C">
 <meta name="description" content="Tiered spinning study and logging tool for Huff n' Lots of Puff and Huff n' More Puff. Not real-money gambling.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%238B5A2B'%2F%3E%3Cpath%20d%3D'M6%2016L16%206l10%2010v11H6z'%20fill%3D'%23F2D27A'%2F%3E%3C%2Fsvg%3E">
 <title>Huff N' Puff Tier Ladder Study</title>
@@ -334,6 +334,175 @@ pre.export{white-space:pre-wrap;word-break:break-word;background:var(--bg);borde
   .floaties{display:none}
 }
 
+/* ================= v2 polish: dark-first casino floor ================= */
+:root{ /* light */
+  --bg:#F3E8D3; --surface:#FFFBF2; --surface-2:#F0E1C4; --line:#DCC7A2;
+  --shadow:0 1px 2px rgba(60,35,10,.08), 0 6px 18px rgba(60,35,10,.10);
+  --hdr1:#3A281A; --hdr2:#241810;
+  --acc:#C98A1E; --acc-2:#E0A93A; --acc-ink:#2E1A05; --acc-deep:#1F4D3A; --acc-soft:rgba(212,164,55,.18);
+}
+html[data-theme="dark"]{
+  --bg:#120D09; --surface:#201710; --surface-2:#2C2117; --ink:#F7ECD9; --ink-2:#DCC8AA; --muted:#B39C80;
+  --line:#43321F; --ok:#62C890; --warn:#F0B53A; --bad:#F0705F;
+  --shadow:0 1px 0 rgba(255,225,180,.04) inset, 0 8px 22px rgba(0,0,0,.45);
+  --hdr1:#2A1D13; --hdr2:#150E09;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light){ html[data-theme="auto"]{ color-scheme: light; } }
+/* game accents */
+html[data-game="lots"]{ --acc:#D4A437; --acc-2:#E8B84A; --acc-deep:#1F4D3A; --acc-soft:rgba(212,164,55,.16); }
+html[data-game="more"]{ --acc:#C8704A; --acc-2:#DD8A62; --acc-deep:#3C5150; --acc-soft:rgba(200,112,74,.18); }
+html[data-theme="dark"][data-game="more"]{ --acc:#D9805A; --acc-2:#E89A74; }
+
+body{background:
+  radial-gradient(120% 60% at 50% -10%, var(--acc-soft), transparent 60%),
+  var(--bg);}
+
+/* refined walnut header (no vertical stripes) */
+.top{
+  background:
+    radial-gradient(140% 120% at 0% 0%, rgba(255,220,160,.07), transparent 55%),
+    repeating-linear-gradient(178deg, rgba(255,230,190,.025) 0 3px, rgba(0,0,0,.05) 3px 6px, transparent 6px 14px),
+    linear-gradient(180deg, var(--hdr1), var(--hdr2));
+  border-bottom:0; box-shadow:0 6px 18px rgba(0,0,0,.35);
+  position:relative;
+}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg, transparent, var(--acc) 20%, var(--acc-2) 50%, var(--acc) 80%, transparent);transition:background .3s}
+.top h1{font-weight:800;letter-spacing:.3px}
+.top .seg{background:rgba(0,0,0,.38);border:1px solid rgba(255,230,190,.10)}
+.top .seg button{transition:background .2s,color .2s}
+.top .seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--acc-2),var(--acc));color:#2A1706;box-shadow:0 1px 0 rgba(255,255,255,.25) inset, 0 2px 6px rgba(0,0,0,.4)}
+html[data-game="more"] .top .seg button[aria-pressed="true"]{color:#2A120A}
+
+/* cards: layered elevation */
+.card,.status{border:1px solid var(--line);box-shadow:var(--shadow)}
+html[data-theme="dark"] .card, html[data-theme="dark"] .status{background:linear-gradient(180deg,#241A12,#1E160F)}
+.card h2{letter-spacing:.1px}
+.card h2::before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--acc-2),var(--acc));flex:none}
+.status{border-top:3px solid var(--acc)}
+.chip.game{border-color:var(--acc);color:var(--acc)}
+html[data-theme="light"] .chip.game, html:not([data-theme="dark"]) .chip.game{filter:brightness(.8)}
+.tier{background:var(--surface-2);border-color:var(--line)}
+html[data-theme="dark"] .tier, html[data-theme="dark"] .titem, html[data-theme="dark"] .counter{background:#18110C}
+.btn.pri{background:linear-gradient(180deg,var(--acc-2),var(--acc));border-color:rgba(0,0,0,.25);color:#2A1706;box-shadow:0 1px 0 rgba(255,255,255,.25) inset, 0 3px 8px rgba(0,0,0,.25)}
+.denoms button[aria-pressed="true"]{background:var(--acc-deep);border-color:var(--acc-deep)}
+.tabs{border-top:2px solid var(--acc);background:var(--surface)}
+html[data-theme="dark"] .tabs{background:#1A120C}
+.tabs button[aria-selected="true"]{color:var(--acc);background:var(--acc-soft)}
+.mini-seg button[aria-pressed="true"]{background:linear-gradient(180deg,var(--acc-2),var(--acc))}
+.pbar i{background:linear-gradient(90deg,var(--acc),var(--acc-2))}
+
+/* readouts: tier spins vs chair streak */
+.readouts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.ro{border-radius:12px;padding:6px 10px 8px;background:var(--surface-2);border:1px solid var(--line)}
+html[data-theme="dark"] .ro{background:#18110C}
+.rolab{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--acc);margin-right:4px}
+.ro .tierline{margin-top:0;align-items:baseline}
+.ro .pbar{margin-top:5px;height:12px}
+.chairbar i{background:linear-gradient(90deg,#8C7A5E,#B39C80)}
+.ro-chair.ugly .chairbar i{background:linear-gradient(90deg,var(--warn),#F6D27A)}
+.ro-chair.wall .chairbar i{background:linear-gradient(90deg,var(--terra),var(--bad))}
+.chairbar i::after{display:none}
+.ro-chair .dead, .dead.ro{display:block}
+.ro .marks{margin-top:4px}
+
+/* compact pinned lock chip */
+.lockchip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:6px 8px 6px 12px;border-radius:12px;
+  background:linear-gradient(160deg,#B5502F,#7E3419);color:#fff;border:2px solid var(--gold)}
+.lockchip.amber{background:linear-gradient(160deg,#C9911F,#8E6410);color:#FFF6DF;border-color:#F2D27A}
+.lockchip-t{font-weight:900;letter-spacing:.6px}
+.lockchip-s{font-size:13px;opacity:.9;margin-right:auto}
+.lockchip .btn{background:#FFF4DC;color:#2E1A05;border-color:#FFF4DC}
+
+/* walk decision sheet */
+.walkpanel{padding-top:0;padding-bottom:0}
+.walkbanner{margin:0 calc(-1 * (var(--sar) + 14px)) calc(-1 * (var(--sab) + 18px)) calc(-1 * (var(--sal) + 14px));
+  padding:8px calc(var(--sar) + 16px) calc(var(--sab) + 18px) calc(var(--sal) + 16px);
+  background:linear-gradient(165deg,#8E3B22,#5E2413);color:#FFF4DC;border-radius:22px 22px 0 0;border-top:4px solid var(--gold)}
+.walkbanner[data-kind="bank"]{background:linear-gradient(165deg,#6E4A16,#3E2A0C)}
+.walkbanner[data-kind="wall"]{background:linear-gradient(165deg,#9E3A22,#5A1F10)}
+.walkhead{background:transparent!important;position:static!important}
+.walkbanner .walk{font-size:38px;font-weight:900;letter-spacing:3px;line-height:1.05;color:#FFE7A8;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.walkbanner[data-kind="wall"] .walk{font-size:32px}
+.walkbanner .xbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#FFF4DC}
+.walkbanner .why{margin:4px 0 10px;font-size:15px;color:#FFE9CC}
+.kpigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:rgba(0,0,0,.28);border:1px solid rgba(255,231,168,.28);border-radius:12px;padding:8px 6px;text-align:center;min-width:0}
+.kpi span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#F2D7B0}
+.kpi b{display:block;font-size:19px;margin-top:2px;color:#FFF4DC}
+.kpi.neg b{color:#FFB3A6} .kpi.pos b{color:#9BE6B8} .kpi.warnk b{color:#F6D27A}
+.walkacts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.walkacts .btn{min-height:52px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#FFF4DC;font-size:17px}
+.walkacts .btn.walkaway{background:linear-gradient(180deg,#F6D27A,#D4A437);border-color:#F6D27A;color:#2E1A05;font-weight:900}
+.walknote{color:#F2D7B0!important;display:block;margin-top:8px}
+#sheet-walk{z-index:70}
+
+/* currency never splits */
+.money,.chip,.mult,.multb,.winamt,.tb,.kpi b,.stats b,.sumbar b,.calc .big,.loglist li .w,.meterrow .mv,output{
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+
+/* bottom clearance above tab bar */
+main{padding-bottom:calc(var(--sab) + 128px)}
+
+/* celebration: keep badges out of the WIN safe zone */
+.floaties .fb{min-width:40px;height:40px}
+
+@media (max-width:380px){ .kpigrid{grid-template-columns:repeat(2,1fr)} }
+
+/* landscape: compact so runner controls fit */
+@media (orientation:landscape) and (max-height:520px){
+  .top{padding-top:calc(var(--sat) + 3px);padding-bottom:5px}
+  .top h1{display:none}
+  .top .seg button{min-height:44px}
+  .status{margin-top:5px;padding:5px 10px;display:block}
+  .readouts{grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}
+  .readouts .ro-chair[hidden]{display:none}
+  .chips .chip{min-height:28px}
+  main{padding-top:8px;padding-bottom:calc(var(--sab) + 84px)}
+  #runner-tier{margin:2px 0}
+  .runbtns{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+  .runbtns .btn{min-height:46px}
+  .spinbig{min-height:52px;font-size:18px}
+  #runner-card .btns{margin-top:6px}
+  .card{padding:8px 10px}
+  .kpigrid{grid-template-columns:repeat(6,1fr)}
+  .walkacts{grid-template-columns:repeat(3,1fr)}
+  .walkbanner .walk{font-size:30px}
+  .sheet .panel{max-height:96dvh}
+}
+
+
+/* v2 fixes */
+.tag{display:inline-block;line-height:1.5;text-align:center}
+.tags .cell .tag{white-space:normal;font-size:10.5px;padding:1px 5px;line-height:1.2}
+#tab-tags .card > .note:first-of-type{margin-top:2px}
+.status.compact .readouts{display:none}
+@media (orientation:landscape) and (max-height:520px){
+  .readouts{grid-template-columns:1.1fr 1fr;gap:6px}
+  .readouts .ro{padding:4px 8px 5px}
+  .status .chips{gap:6px}
+  #runner-card h2{margin-bottom:2px;font-size:17px}
+  #runner-card .note{margin:2px 0}
+  .runbtns{margin-top:4px}
+  .tabs button{min-height:44px}
+  main{padding-bottom:calc(var(--sab) + 70px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .status{display:block}
+  .status .dead.ro-chair{grid-column:auto;margin-top:0}
+  .readouts{grid-template-columns:1.1fr 1fr}
+  .lockchip{margin-top:5px;padding-top:3px;padding-bottom:3px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .runbtns .btn{min-height:44px;padding:4px 8px}
+  .spinbig{min-height:46px}
+  .runbtns{gap:5px}
+  #runner-card{padding-top:6px;padding-bottom:6px}
+  .readouts .ro{padding-top:3px;padding-bottom:3px}
+  .status{padding-top:4px;padding-bottom:4px}
+}
+
 </style>
 </head>
 <body>
@@ -350,7 +519,7 @@ pre.export{white-space:pre-wrap;word-break:break-word;background:var(--bg);borde
 <symbol id="h-palace" viewBox="0 0 80 92"><rect x="6" y="40" width="68" height="46" fill="#F3E3B0" stroke="#9A7A24" stroke-width="3"/><path d="M40 2l14 18H26z" fill="#D4A437" stroke="#9A7A24" stroke-width="2.5"/><rect x="6" y="30" width="14" height="12" fill="#D4A437" stroke="#9A7A24" stroke-width="2"/><rect x="60" y="30" width="14" height="12" fill="#D4A437" stroke="#9A7A24" stroke-width="2"/><path d="M33 86V66a7 7 0 0 1 14 0v20z" fill="#8C3A20"/><rect x="12" y="50" width="9" height="16" rx="4" fill="#9CC7D8" stroke="#9A7A24" stroke-width="1.5"/><rect x="59" y="50" width="9" height="16" rx="4" fill="#9CC7D8" stroke="#9A7A24" stroke-width="1.5"/><circle cx="40" cy="28" r="3" fill="#B5502F"/><rect x="4" y="84" width="72" height="4" fill="#9A7A24"/></symbol>
 </defs></svg>
 
-<header class="top wood">
+<header class="top">
   <h1>Tier Ladder Study <span class="sub">Huff N' Puff</span></h1>
   <div class="seg" role="group" aria-label="Game">
     <button id="g-lots" data-game="lots" aria-pressed="true">Huff n' Lots of Puff</button>
@@ -365,10 +534,15 @@ pre.export{white-space:pre-wrap;word-break:break-word;background:var(--bg);borde
     <span class="chip delta num" id="st-delta">±$0.00</span>
     <span class="chip game" id="st-game">Lots of Puff</span>
   </div>
-  <div class="tierline"><span id="st-tier">No session</span><span id="st-spin" class="num"></span></div>
-  <div class="pbar" id="st-bar"><i id="st-fill"></i></div>
-  <div class="marks" id="st-marks"></div>
-  <div class="dead" id="st-dead" hidden></div>
+  <div class="readouts">
+    <div class="ro ro-tier" id="ro-tier">
+      <div class="tierline"><span id="st-tier">No session</span><span id="st-spin" class="num"></span></div>
+      <div class="pbar" id="st-bar"><i id="st-fill"></i></div>
+      <div class="marks" id="st-marks"></div>
+    </div>
+    <div class="ro ro-chair dead" id="st-dead" hidden></div>
+  </div>
+  <div id="lock-area"></div>
 </section>
 
 <main>
@@ -408,7 +582,6 @@ pre.export{white-space:pre-wrap;word-break:break-word;background:var(--bg);borde
 
   <!-- RUN -->
   <section class="tab" id="tab-run" data-tab="run">
-    <div id="lock-area"></div>
     <div class="card" id="setup-card">
       <h2>Session setup</h2>
       <label class="f">Starting bankroll</label>
@@ -571,6 +744,11 @@ pre.export{white-space:pre-wrap;word-break:break-word;background:var(--bg);borde
   </div>
 </div>
 
+<!-- Walk / hard-wall / bankroll decision sheet -->
+<div class="sheet" id="sheet-walk" hidden role="dialog" aria-modal="true" aria-labelledby="walk-title">
+  <div class="panel walkpanel" id="walk-panel"></div>
+</div>
+
 <!-- Generic confirm / prompt -->
 <div class="sheet" id="sheet-ask" hidden role="dialog" aria-modal="true">
   <div class="panel">
@@ -687,7 +865,7 @@ const qa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
 function freshState() {
   return {
-    v: 1, theme: 'auto', game: 'lots', bankrollC: 30000, hardWallLock: true,
+    v: 2, theme: 'dark', game: 'lots', bankrollC: 30000, hardWallLock: true,
     tags: { lots: GAMES.lots.defaultTags(), more: GAMES.more.defaultTags() },
     tagsUpdated: { lots: null, more: null },
     houseVals: { lots: { straw: 0, wood: 0, mansion: 0, palace: 0 }, more: { straw: 0, wood: 0, mansion: 0 } },
@@ -704,6 +882,8 @@ function load() {
     const o = JSON.parse(raw);
     const f = freshState();
     const s = Object.assign(f, o);
+    // v2 upgrade: dark-first default. Carry over an explicit Light choice; otherwise use Dark.
+    if (!(o.v >= 2)) { s.theme = o.theme === 'light' ? 'light' : 'dark'; s.v = 2; try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch (e) {} }
     for (const g of ['lots', 'more']) {
       if (!s.tags[g]) s.tags[g] = GAMES[g].defaultTags();
       for (const dn of DENOMS) for (const m of METERS) {
@@ -962,48 +1142,56 @@ function showTab(t) {
 
 /* ---------- status bar ---------- */
 function renderStatus() {
+  $('status').classList.toggle('compact', curTab === 'tags');
   const ss = sess();
+  const viewGame = ss ? ss.game : S.game;
+  document.documentElement.setAttribute('data-game', viewGame);
   $('st-game').textContent = G().short + (G().home ? ' · home' : '');
   const marks = $('st-marks'); marks.innerHTML = '';
   const bar = $('st-bar'); qa('.notch,.mk', bar).forEach((n) => n.remove());
   const dead = $('st-dead'); dead.hidden = true; dead.innerHTML = '';
   if (!ss) {
     $('st-bank').textContent = fmt(S.bankrollC);
-    $('st-delta').textContent = '±$0.00'; $('st-delta').className = 'chip delta num';
-    $('st-tier').textContent = 'No active session'; $('st-spin').textContent = '';
+    $('st-delta').textContent = '±$0.00'; $('st-delta').className = 'chip delta num money';
+    $('st-tier').innerHTML = '<span class="rolab">Tier spins</span> No active session'; $('st-spin').textContent = '';
     $('st-fill').style.width = '0%'; bar.classList.remove('locked');
+    if (S.game === 'lots') renderChair(null);
     return;
   }
   $('st-bank').textContent = fmt(ss.bankC);
   const d = ss.bankC - ss.startC;
-  $('st-delta').textContent = fmtSigned(d); $('st-delta').className = 'chip delta num ' + (d > 0 ? 'pos' : d < 0 ? 'neg' : '');
+  $('st-delta').textContent = fmtSigned(d); $('st-delta').className = 'chip delta num money ' + (d > 0 ? 'pos' : d < 0 ? 'neg' : '');
   $('st-game').textContent = GAMES[ss.game].short + ' session';
   const t = curTier(ss);
   const done = tierSpinsDone(ss, ss.tierIdx);
-  $('st-tier').textContent = 'Tier ' + (ss.tierIdx + 1) + ' of ' + ss.tiers.length + ' · ' + fmt(tierBetC(t)) + '/spin' + (ss.ended ? ' · ended' : '');
-  $('st-spin').textContent = 'Spin ' + done + ' / ' + t.spins + (t.walkOn ? ' · walk @' + t.walkAt : '');
-  const pct = Math.min(100, t.spins ? (done / t.spins) * 100 : 0);
+  $('st-tier').innerHTML = '<span class="rolab">Tier spins</span> Tier ' + (ss.tierIdx + 1) + ' of ' + ss.tiers.length + ' · <span class="money">' + fmt(tierBetC(t)) + '</span>/spin' + (ss.ended ? ' · ended' : '');
+  $('st-spin').textContent = 'Tier spin ' + done + ' / ' + t.spins + ' planned' + (t.walkOn ? ' · walk @' + t.walkAt : '');
+  // progress capped at planned spins; if planned < walk N, scale to walk N so the notch stays visible
+  const scale = Math.max(t.spins, t.walkOn ? t.walkAt : 0, 1);
+  const pct = Math.min(100, (Math.min(done, scale) / scale) * 100);
   $('st-fill').style.width = pct + '%';
   bar.classList.toggle('locked', !!ss.lock);
-  const scale = Math.max(t.spins, t.walkOn ? t.walkAt : 0, 1);
   if (t.walkOn) {
-    const n = document.createElement('span'); n.className = 'notch'; n.style.left = Math.min(99, (t.walkAt / scale) * 100) + '%'; bar.appendChild(n);
-    marks.innerHTML += '<span><b class="dot" style="background:var(--terra-d)"></b>walk rule @ spin ' + t.walkAt + '</span>';
+    const n = document.createElement('span'); n.className = 'notch'; n.title = 'walk @' + t.walkAt; n.style.left = Math.min(99, (t.walkAt / scale) * 100) + '%'; bar.appendChild(n);
+    marks.innerHTML += '<span><b class="dot" style="background:var(--terra-d)"></b>walk stop @' + t.walkAt + '</span>';
   }
-  if (ss.game === 'lots') {
-    const ds = deadStreak(ss);
-    const dscale = Math.max(GAMES.lots.dead.wall + 7, ds);
-    for (const [k, cls] of [[60, 'w60'], [83, 'w83']]) {
-      // markers shown relative to tier planned scale only if within; show as labels otherwise
-    }
-    dead.hidden = false;
-    let chip = '<span class="num">Dead-chair streak: <b>' + ds + '</b> spins without a feature</span>';
-    if (ds >= 83) chip += '<span class="tag bad">83 hard wall — consider walking this chair</span>';
-    else if (ds >= 60) chip += '<span class="tag warn">60 ugly — dead chair warning</span>';
-    else chip += '<span class="small">60 ugly · 83 hard wall</span>';
-    dead.innerHTML = chip;
-    marks.innerHTML += '<span><b class="dot" style="background:var(--warn)"></b>60 ugly</span><span><b class="dot" style="background:var(--bad)"></b>83 hard wall</span>';
-  }
+  if (done > t.spins) marks.innerHTML += '<span>past planned (' + done + ' spun)</span>';
+  if (ss.game === 'lots') renderChair(ss);
+}
+function renderChair(ss) {
+  const dead = $('st-dead'); dead.hidden = false;
+  const ds = ss ? deadStreak(ss) : 0;
+  const ugly = GAMES.lots.dead.ugly, wall = GAMES.lots.dead.wall;
+  const scale = Math.max(wall + 7, ds);
+  let chip = '';
+  if (ss && ds >= wall) chip = '<span class="tag bad">83 hard wall — consider walking this chair</span>';
+  else if (ss && ds >= ugly) chip = '<span class="tag warn">60 ugly — dead chair warning</span>';
+  dead.innerHTML = '<div class="tierline"><span><span class="rolab">Chair streak</span> <span class="num" id="chair-count">Chair: ' + ds + ' spin' + (ds === 1 ? '' : 's') + ' since feature</span></span>' + chip + '</div>' +
+    '<div class="pbar chairbar" id="chair-bar"><i style="width:' + Math.min(100, ds / scale * 100) + '%"></i>' +
+    '<span class="mk w60" style="left:' + (ugly / scale * 100) + '%"></span><span class="mk w83" style="left:' + (wall / scale * 100) + '%"></span></div>' +
+    '<div class="marks"><span><b class="dot" style="background:var(--warn)"></b>60 ugly</span><span><b class="dot" style="background:var(--bad)"></b>83 hard wall</span></div>';
+  dead.classList.toggle('ugly', !!ss && ds >= ugly && ds < wall);
+  dead.classList.toggle('wall', !!ss && ds >= wall);
 }
 
 /* ---------- bankroll presets ---------- */
@@ -1191,7 +1379,7 @@ function renderRun() {
   const t = curTier(ss);
   const done = tierSpinsDone(ss, ss.tierIdx);
   $('runner-title').textContent = ss.strategyName;
-  let rt = 'Tier ' + (ss.tierIdx + 1) + ' of ' + ss.tiers.length + ': ' + t.denom + '¢ × ' + tierCredits(t) + ' = ' + fmt(tierBetC(t)) + ' · spin ' + done + ' / ' + t.spins + ' planned';
+  let rt = 'Tier ' + (ss.tierIdx + 1) + ' of ' + ss.tiers.length + ': ' + t.denom + '¢ × ' + tierCredits(t) + ' = ' + fmt(tierBetC(t)) + ' · tier spin ' + done + ' / ' + t.spins + ' planned';
   if (t.walkOn) rt += ' · walk at spin ' + t.walkAt + ' without recovering ' + (t.threshold === 'ladder' ? 'full ladder ' + fmt(ladderCostC(ss.tiers)) : 'tier cost ' + fmt(tierCostC(t)));
   rt += ' · tier spent ' + fmt(done * tierBetC(t));
   $('runner-tier').textContent = rt;
@@ -1209,33 +1397,56 @@ function tierStatsForLock(ss, idx) {
   let nf = 0; for (let i = sp.length - 1; i >= 0; i--) { if (sp[i].type === 'feature') break; nf++; }
   return { spins: sp.length, spent, won, net: won - spent, blank: nf, features: sp.filter((e) => e.type === 'feature').length };
 }
+let walkSheetKey = null;      // lock instance currently tracked
+let walkSheetDismissed = false; // user closed the sheet to inspect the runner
+function lockKey(ss) { return ss && ss.lock ? ss.id + '|' + ss.lock.kind + '|' + ss.lock.tier + '|' + ss.events.length : null; }
+function lockTitle(k) { return k === 'wall' ? '83 HARD WALL' : k === 'bank' ? 'INSUFFICIENT BANKROLL' : 'WALK'; }
+function kpi(label, value, cls) { return '<div class="kpi ' + (cls || '') + '"><span>' + label + '</span><b class="money num">' + value + '</b></div>'; }
 function renderLock(ss) {
   const el = $('lock-area');
   const ds = ss.game === 'lots' ? deadStreak(ss) : 0;
   let h = '';
   if (ss.lock) {
-    const k = ss.lock.kind; const ts = tierStatsForLock(ss, ss.tierIdx);
-    const t = curTier(ss);
-    const title = k === 'bank' ? 'BANKROLL LOW' : 'WALK';
-    let why = '';
-    if (k === 'walk') why = 'Walk rule: spin ' + t.walkAt + ' of tier ' + (ss.tierIdx + 1) + ' reached without a feature recovering the ' + (t.threshold === 'ladder' ? 'full ladder cost' : 'tier cost') + '.';
-    if (k === 'wall') why = '83 hard wall — consider walking this chair (' + ds + ' spins without a feature).';
-    if (k === 'bank') why = 'Bankroll ' + fmt(ss.bankC) + ' is below the active bet ' + fmt(tierBetC(t)) + '.';
-    h += '<div class="lockbanner" id="lock-banner" data-kind="' + k + '"><div class="walk">' + title + '</div><p>' + esc(why) + '</p>' +
-      '<p class="num">Tier spend ' + fmt(ts.spent) + ' · tier won ' + fmt(ts.won) + ' · tier net ' + fmtSigned(ts.net) + '<br>Spins in tier ' + ts.spins + ' · features ' + ts.features + ' · blank stretch ' + ts.blank + ' · bankroll ' + fmt(ss.bankC) + '</p>' +
-      '<div class="btns"><button class="btn" id="lk-walk">Walk away &amp; end session</button>' +
-      (ss.tierIdx < ss.tiers.length - 1 ? '<button class="btn" id="lk-next">Move to next tier</button>' : '') +
-      (k !== 'bank' ? '<button class="btn" id="lk-over">Override &amp; continue</button>' : '') + '</div>' +
-      (k !== 'bank' ? '<p class="small" style="color:inherit">Override is logged as non-compliant.</p>' : '') + '</div>';
+    const k = ss.lock.kind;
+    h = '<div class="lockchip" id="lock-chip" data-kind="' + k + '"><span class="lockchip-t">🔒 ' + lockTitle(k) + '</span><span class="lockchip-s">Spins locked</span>' +
+      '<button class="btn sm" id="lk-open">Open Walk Decision</button></div>';
   } else if (ss.game === 'lots' && ds >= 60) {
-    h += '<div class="lockbanner amber" id="ugly-banner"><b>' + (ds >= 83 ? '83 hard wall — consider walking this chair' : '60 ugly — dead chair warning') + '</b><p class="num">' + ds + ' spins without a feature.</p></div>';
+    h = '<div class="lockchip amber" id="ugly-banner"><span class="lockchip-t">' + (ds >= 83 ? '83 hard wall — consider walking this chair' : '60 ugly — dead chair warning') + '</span><span class="lockchip-s num">Chair: ' + ds + ' spins since feature</span></div>';
   }
   el.innerHTML = h;
-  if (ss.lock) {
-    $('lk-walk').onclick = () => { const r = endSession(true); renderAll(); showTab('log'); toast('Session ended — walked away'); };
-    if ($('lk-next')) $('lk-next').onclick = () => { moveNextTier(); renderAll(); };
-    if ($('lk-over')) $('lk-over').onclick = () => { overrideLock(); renderAll(); toast('Override logged (non-compliant)'); };
-  }
+  if (ss.lock) $('lk-open').onclick = () => { walkSheetDismissed = false; syncWalkSheet(); };
+  const key = lockKey(ss);
+  if (key !== walkSheetKey) { walkSheetKey = key; walkSheetDismissed = false; }
+}
+function syncWalkSheet() {
+  const ss = sess();
+  const sheet = $('sheet-walk');
+  if (!ss || ss.ended || !ss.lock || ss.game !== S.game || walkSheetDismissed) { sheet.hidden = true; if (!ss || !ss.lock) $('walk-panel').innerHTML = ''; return; }
+  const k = ss.lock.kind; const ts = tierStatsForLock(ss, ss.tierIdx); const t = curTier(ss);
+  const ds = deadStreak(ss);
+  let why = '';
+  if (k === 'walk') why = 'Walk rule: tier spin ' + t.walkAt + ' of tier ' + (ss.tierIdx + 1) + ' reached without a feature recovering the ' + (t.threshold === 'ladder' ? 'full ladder cost' : 'tier cost') + '.';
+  if (k === 'wall') why = '83 hard wall — consider walking this chair (' + ds + ' spins since the last feature).';
+  if (k === 'bank') why = 'Bankroll ' + fmt(ss.bankC) + ' is below the active bet ' + fmt(tierBetC(t)) + '.';
+  let h = '<div class="walkbanner" id="lock-banner" data-kind="' + k + '"><div class="sheeth walkhead"><div class="walk" id="walk-title">' + lockTitle(k) + '</div>' +
+    '<button class="xbtn" id="walk-close" aria-label="Close and inspect runner">×</button></div>' +
+    '<p class="why">' + esc(why) + '</p>' +
+    '<div class="kpigrid" id="walk-kpis">' +
+    kpi('Tier Spend', fmt(ts.spent)) + kpi('Tier Won', fmt(ts.won)) + kpi('Tier Net', fmtSigned(ts.net), ts.net < 0 ? 'neg' : ts.net > 0 ? 'pos' : '') +
+    kpi('Tier Spins', ts.spins + ' / ' + t.spins) +
+    (ss.game === 'lots' ? kpi('Chair Streak', ds + ' since feature', ds >= 83 ? 'neg' : ds >= 60 ? 'warnk' : '') : kpi('Blank Stretch', String(ts.blank))) +
+    kpi('Bankroll', fmt(ss.bankC)) + '</div>' +
+    '<div class="walkacts"><button class="btn walkaway" id="lk-walk">Walk away &amp; end session</button>' +
+    (ss.tierIdx < ss.tiers.length - 1 ? '<button class="btn" id="lk-next">Move to next tier</button>' : '') +
+    (k !== 'bank' ? '<button class="btn" id="lk-over">Override &amp; continue</button>' : '') + '</div>' +
+    (k !== 'bank' ? '<p class="small walknote">Override is logged as non-compliant. Close × to inspect the runner; spins stay locked.</p>' : '<p class="small walknote">Close × to inspect the runner.</p>') +
+    '</div>';
+  $('walk-panel').innerHTML = h;
+  sheet.hidden = false;
+  $('walk-close').onclick = () => { walkSheetDismissed = true; sheet.hidden = true; };
+  $('lk-walk').onclick = () => { endSession(true); sheet.hidden = true; renderAll(); showTab('log'); toast('Session ended — walked away'); };
+  if ($('lk-next')) $('lk-next').onclick = () => { moveNextTier(); renderAll(); };
+  if ($('lk-over')) $('lk-over').onclick = () => { overrideLock(); renderAll(); toast('Override logged (non-compliant)'); };
 }
 
 /* ---------- line win ---------- */
@@ -1492,7 +1703,8 @@ function celebrate(e, ss) {
   badges.forEach((b, i) => {
     const s = document.createElement('span'); s.className = 'fb ' + b[0]; s.textContent = b[1];
     const side = i % 2 === 0;
-    s.style.left = side ? (1 + Math.random() * 15) + '%' : (84 + Math.random() * 14) + '%';
+    s.style.left = side ? (0 + Math.random() * 3) + '%' : 'auto';
+    if (!side) s.style.right = (0 + Math.random() * 3) + '%';
     s.style.animationDuration = (3 + Math.random() * 2.5) + 's';
     s.style.animationDelay = (Math.random() * 1.5) + 's';
     fl.appendChild(s);
@@ -1543,6 +1755,7 @@ function renderAll() {
   applyTheme();
   renderStatus(); renderBankPresets(); renderTiers(); renderRun(); renderTags();
   if (curTab === 'log') renderLog();
+  syncWalkSheet();
   $('opt-hardwall').checked = !!S.hardWallLock;
 }
 
@@ -1653,6 +1866,42 @@ function wire() {
 applyTheme();
 wire();
 renderAll();
+
+/* ---------- v2: wrap currency / delta / multiple tokens so they never split across lines ---------- */
+const MONEY_RE = /([-−+±]?\$\d[\d,]*(?:\.\d+)?(?:\s?[–-]\s?\$\d[\d,]*(?:\.\d+)?)?|\d+(?:\.\d+)?×)/g;
+function wrapMoney(root) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      const p = n.parentElement;
+      if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.tagName) || p.closest('.money,.floaties')) return NodeFilter.FILTER_REJECT;
+      MONEY_RE.lastIndex = 0;
+      return MONEY_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes = []; let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  for (const t of nodes) {
+    const frag = document.createDocumentFragment();
+    let last = 0; const str = t.nodeValue; MONEY_RE.lastIndex = 0; let m;
+    while ((m = MONEY_RE.exec(str))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+      const sp = document.createElement('span'); sp.className = 'money'; sp.textContent = m[0];
+      frag.appendChild(sp); last = m.index + m[0].length;
+    }
+    if (last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+    t.parentNode.replaceChild(frag, t);
+  }
+}
+const _renderAll = renderAll;
+renderAll = function () { _renderAll(); wrapMoney(document.body); };
+const _renderLog = renderLog;
+renderLog = function () { _renderLog(); wrapMoney($('tab-log')); };
+const _showTab = showTab;
+showTab = function (t) { _showTab(t); renderStatus(); wrapMoney(document.body); };
+const _updateFeat = updateFeat;
+updateFeat = function () { _updateFeat(); wrapMoney($('sheet-feature')); };
+wrapMoney(document.body);
 
 </script>
 </body>

@@ -1144,8 +1144,8 @@ function showTab(t) {
 function renderStatus() {
   $('status').classList.toggle('compact', curTab === 'tags');
   const ss = sess();
-  const viewGame = ss ? ss.game : S.game;
-  document.documentElement.setAttribute('data-game', viewGame);
+  qa('.seg [data-game]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.game === S.game)));
+  document.documentElement.setAttribute('data-game', S.game);
   $('st-game').textContent = G().short + (G().home ? ' · home' : '');
   const marks = $('st-marks'); marks.innerHTML = '';
   const bar = $('st-bar'); qa('.notch,.mk', bar).forEach((n) => n.remove());

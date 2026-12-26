@@ -69,3 +69,14 @@ Everything stays in your browser's LocalStorage. Nothing is uploaded. **Study an
 - The feature calculator puts feature chips and the credits / dollar inputs at the top, meters in a 2×2 grid, houses and symbols in a 2-column grid, and shows **Total win** in gold (dark) or green (light).
 - **Preview celebration** lives on the **Info** tab. **End session** is a quiet outline button.
 - In the celebration, houses with ×0 are dimmed and houses you hit are highlighted.
+
+## Audit fixes and official artwork
+
+- Toast messages appear just above the bottom tab bar instead of at the top of the screen.
+- When the other game has a session running in the background, that session's bankroll and net are shown inside the "… session active in background" banner. The strip above keeps the bankroll of the game you are viewing.
+- The main spin button reads **Log blank spin (−$7.50)**, using the active tier's bet.
+- The **Session summary** numbers on the Log tab are bright and the same size; a positive Net is green and a negative Net is red. The dry-streak labels read **Max dry (no win)** and **Max dry (no feat)**.
+- The runner subtitle above the spin pad only shows details that are not already in the status card, e.g. `10¢ × 75 · $7.50 · Tier spent $0.00 / tier cost $112.50`.
+- The optional house-tile helper uses plain wording and stays collapsed until opened.
+- In dark mode the tier builder has brighter labels and borders, and the tier bet is shown in the game accent (gold for Lots of Puff, copper for More Puff).
+- Official game artwork is embedded in `index.html` (WebP data URIs, no network requests). It appears as a banner at the top of the game info card on **Run**, as a faint backdrop behind the feature-win celebration, and as two small thumbnails on **Info**. The **Official artwork** switch on **Info** turns all of it off or on and is remembered.

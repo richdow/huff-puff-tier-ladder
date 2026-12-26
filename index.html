@@ -503,6 +503,109 @@ main{padding-bottom:calc(var(--sab) + 128px)}
   .status{padding-top:4px;padding-bottom:4px}
 }
 
+/* ================= v3 audit improvements ================= */
+/* compact status strip */
+.status.compact{padding:6px 10px}
+.status.compact .readouts, .status.compact #lock-area{display:none!important}
+.status.compact .chips{flex-wrap:nowrap}
+.xgame{display:flex;align-items:center;gap:8px;margin-top:6px;padding:4px 4px 4px 12px;border-radius:12px;background:var(--surface-2);border:1px dashed var(--muted);font-weight:700;font-size:14px}
+.xgame span{flex:1;min-width:0}
+.xgame .btn{flex:none}
+
+/* walk sheet tiles: 2 x 3, never overflow */
+.kpigrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{min-width:0;overflow:hidden;padding:8px 8px}
+.kpi b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:20px}
+
+/* feature sheet */
+#sheet-feature .sheeth{top:-14px;margin:0 -2px;padding:8px 2px;border-bottom:1px solid var(--line)}
+#sheet-feature .panel{padding-bottom:0}
+.featctx{font-size:13px;margin:6px 0 2px}
+.fchips.compact{gap:6px;margin-top:4px}
+.fchips.compact button{min-height:44px;padding:4px 11px;font-size:14px}
+.creditrow{margin-top:2px}
+.creditrow label.f{margin-top:6px}
+.creditrow input{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+#sheet-feature .calc{margin-top:10px;padding:10px 12px}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--acc);margin:12px 0 6px}
+.metergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mcell{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px 6px 6px;min-width:0;display:flex;flex-direction:column;gap:2px}
+html[data-theme="dark"] .mcell, html[data-theme="dark"] .hcell{background:#18110C}
+.mtop{display:flex;align-items:center;gap:6px;min-height:26px;min-width:0}
+.mtop b{font-size:15px}
+.mtop .mv{margin-left:auto;font-weight:800;color:var(--ok);font-size:14px}
+.mtop .settag{margin-left:auto;font-size:13px;padding:0 4px;min-height:44px}
+.mtop .editmini{font-size:12px;min-height:44px;padding:0 4px;color:var(--muted)}
+.mcell .stp, .hcell .stp{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:2px}
+.mcell .stp button, .hcell .stp button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);font-size:22px;font-weight:800}
+.mcell .stp output, .hcell .stp output{text-align:center;font-size:20px;font-weight:800}
+.mcell{min-height:76px}
+.housegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hcell{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px 6px 6px;min-width:0}
+.hlab{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;min-height:24px}
+.housegrid .note{grid-column:1 / -1;margin:0}
+details.helper{margin-top:10px}
+details.helper summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14px}
+.sheetfoot{position:sticky;bottom:0;z-index:3;margin:12px calc(-1 * (var(--sar) + 14px)) 0 calc(-1 * (var(--sal) + 14px));
+  padding:10px calc(var(--sar) + 14px) calc(var(--sab) + 12px) calc(var(--sal) + 14px);background:var(--surface);border-top:1px solid var(--line)}
+.sheetfoot .btn{width:100%;min-height:54px;font-size:18px}
+.calc .big{color:#1E7A45}
+html[data-theme="dark"] .calc .big{color:#F2D27A}
+@media (prefers-color-scheme: dark){ html[data-theme="auto"] .calc .big{color:#F2D27A} }
+
+/* tags */
+.tags .cust{display:block;margin-top:3px;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+.tags .cell .tag.rep{margin-top:3px}
+
+/* run pad */
+.runquiet{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.runquiet .btn{flex:1 1 0;min-height:44px}
+.btn.quiet{background:transparent;border:1.5px solid var(--line);color:var(--ink-2);font-weight:600}
+.btn.quiet#btn-end{border-color:rgba(176,120,100,.55)}
+.spinbig{min-height:64px}
+
+/* log readability */
+.stats b{color:var(--ink);font-weight:900;font-size:20px}
+html[data-theme="dark"] .stats b{color:#FFF6E6}
+.stats div:nth-child(2) b{color:#1E7A45}
+html[data-theme="dark"] .stats div:nth-child(2) b{color:#F2D27A}
+.stats div:nth-child(3) b.pos{color:var(--ok)} .stats div:nth-child(3) b.neg{color:var(--bad)}
+.toast{top:calc(var(--sat) + 10px);bottom:auto}
+
+/* celebration houses */
+.houses .h.show.zero{animation-name:popdim}
+.houses .h.zero svg{filter:grayscale(.6) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.houses .h.zero span, .houses .h.zero em{opacity:.7}
+@keyframes popdim{to{opacity:.28;transform:none}}
+.houses .h.won svg{filter:drop-shadow(0 0 10px rgba(242,210,122,.85)) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.houses .h.won em{background:linear-gradient(180deg,#F6D27A,#D4A437);color:#2E1A05;font-weight:900}
+.houses .h.won{position:relative}
+
+@media (orientation:landscape) and (max-height:520px){
+  .kpigrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .runquiet{margin-top:6px;padding-top:6px}
+  .status.compact{padding:4px 10px}
+}
+
+/* v3: feature sheet sticky header covers the panel's top padding so scrolled content never peeks above it */
+#sheet-feature .panel{padding-top:0}
+#sheet-feature .sheeth{top:0;margin:0 calc(-1 * (var(--sar) + 14px)) 0 calc(-1 * (var(--sal) + 14px));padding:10px calc(var(--sar) + 16px) 8px calc(var(--sal) + 16px);border-radius:22px 22px 0 0}
+
+/* v3: landscape run pad — one action row (Spin | Line win | Log feature | Batch | Undo), quiet row directly beneath */
+@media (orientation:landscape) and (max-height:520px){
+  .runbtns{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .runbtns #btn-spin{grid-column:span 2}
+  .runbtns .btn{font-size:13.5px;padding:4px 4px}
+}
+/* v3: landscape — keep the quiet Move/End row fully above the tab bar even at scroll top */
+@media (orientation:landscape) and (max-height:520px){
+  .status{margin-top:2px}
+  main{padding-top:4px}
+  .readouts{margin-top:3px}
+  .runquiet{margin-top:4px;padding-top:4px}
+  #runner-card{margin-bottom:6px}
+}
+
 </style>
 </head>
 <body>
@@ -542,12 +645,13 @@ main{padding-bottom:calc(var(--sab) + 128px)}
     </div>
     <div class="ro ro-chair dead" id="st-dead" hidden></div>
   </div>
+  <div class="xgame" id="st-xgame" hidden><span id="st-xgame-txt"></span><button class="btn sm" id="st-xgame-back">Switch back</button></div>
   <div id="lock-area"></div>
 </section>
 
 <main>
   <!-- TIERS -->
-  <section class="tab on" id="tab-tiers" data-tab="tiers">
+  <section class="tab" id="tab-tiers" data-tab="tiers">
     <div class="card">
       <h2>Tier builder</h2>
       <div class="row between">
@@ -581,7 +685,7 @@ main{padding-bottom:calc(var(--sab) + 128px)}
   </section>
 
   <!-- RUN -->
-  <section class="tab" id="tab-run" data-tab="run">
+  <section class="tab on" id="tab-run" data-tab="run">
     <div class="card" id="setup-card">
       <h2>Session setup</h2>
       <label class="f">Starting bankroll</label>
@@ -603,7 +707,6 @@ main{padding-bottom:calc(var(--sab) + 128px)}
         <button class="btn grn" id="btn-feature">Log feature</button>
         <button class="btn" id="btn-batch">Batch of N spins</button>
         <button class="btn" id="btn-undo">Undo last action</button>
-        <button class="btn sm" id="btn-preview">Preview celebration</button>
       </div>
       <div id="batch-panel" hidden>
         <h3>Batch</h3>
@@ -616,9 +719,9 @@ main{padding-bottom:calc(var(--sab) + 128px)}
         <p class="note" id="batch-note"></p>
         <div class="btns"><button class="btn pri" id="btn-batch-go">Run batch</button></div>
       </div>
-      <div class="btns">
-        <button class="btn sm" id="btn-nexttier">Move to next tier</button>
-        <button class="btn sm ter" id="btn-end">End session</button>
+      <div class="runquiet">
+        <button class="btn sm ghost quiet" id="btn-nexttier">Move to next tier</button>
+        <button class="btn sm ghost quiet" id="btn-end">End session</button>
       </div>
       <p class="note" id="runner-msg"></p>
     </div>
@@ -679,6 +782,11 @@ main{padding-bottom:calc(var(--sab) + 128px)}
       </div>
       <label class="switch" style="margin-top:10px"><input type="checkbox" id="opt-hardwall" checked> Lots of Puff: lock spins at the 83 hard wall</label>
     </div>
+    <div class="card" id="preview-card">
+      <h2>Test &amp; Preview</h2>
+      <p class="note">Preview the feature-win celebration without logging anything. Logged features can be replayed from the Log tab.</p>
+      <div class="btns"><button class="btn" id="btn-preview">Preview celebration</button></div>
+    </div>
     <div class="card">
       <h2>Add to Home Screen (iPhone)</h2>
       <ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Launch it from the icon. After the first load it works offline.</li></ol>
@@ -698,8 +806,8 @@ main{padding-bottom:calc(var(--sab) + 128px)}
 </main>
 
 <nav class="tabs" role="tablist" aria-label="Sections">
-  <button role="tab" data-go="tiers" aria-selected="true"><svg class="ico"><use href="#i-tiers"/></svg>Tiers</button>
-  <button role="tab" data-go="run" aria-selected="false"><svg class="ico"><use href="#i-run"/></svg>Run</button>
+  <button role="tab" data-go="run" aria-selected="true"><svg class="ico"><use href="#i-run"/></svg>Run</button>
+  <button role="tab" data-go="tiers" aria-selected="false"><svg class="ico"><use href="#i-tiers"/></svg>Tiers</button>
   <button role="tab" data-go="tags" aria-selected="false"><svg class="ico"><use href="#i-tags"/></svg>Tags</button>
   <button role="tab" data-go="log" aria-selected="false"><svg class="ico"><use href="#i-log"/></svg>Log</button>
   <button role="tab" data-go="info" aria-selected="false"><svg class="ico"><use href="#i-info"/></svg>Info</button>
@@ -722,25 +830,24 @@ main{padding-bottom:calc(var(--sab) + 128px)}
 <div class="sheet" id="sheet-feature" hidden role="dialog" aria-modal="true" aria-label="Log feature">
   <div class="panel">
     <div class="sheeth"><h2 id="feat-title">Log feature</h2><button class="xbtn" data-close="sheet-feature" aria-label="Close">×</button></div>
-    <p class="note" id="feat-ctx"></p>
-    <label class="f">Feature</label>
-    <div class="fchips" id="feat-chips"></div>
-    <label class="f">Houses &amp; symbols</label>
-    <div class="counters" id="feat-houses"></div>
-    <details style="margin-top:8px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:700">House-tile value helper (scales with total bet)</summary>
+    <p class="note featctx" id="feat-ctx"></p>
+    <div class="fchips compact" id="feat-chips"></div>
+    <div class="grid2 creditrow">
+      <div><label class="f" for="feat-credits">Feature credits</label><input type="number" id="feat-credits" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div><label class="f" for="feat-dollars">or credits in $</label><input type="number" id="feat-dollars" inputmode="decimal" min="0" step="any" value=""></div>
+    </div>
+    <div class="calc" id="feat-calc"></div>
+    <div class="lbl">Meters hit</div>
+    <div class="metergrid" id="feat-meters"></div>
+    <div class="lbl">Houses &amp; symbols</div>
+    <div class="housegrid" id="feat-houses"></div>
+    <details class="helper"><summary>House-tile value helper (scales with total bet)</summary>
       <p class="note" id="house-help-note"></p>
       <div class="counters" id="house-vals"></div>
       <p class="note" id="house-help-out"></p>
       <div class="btns"><button class="btn sm" id="btn-use-house">Use helper credits</button></div>
     </details>
-    <label class="f">Meters hit</label>
-    <div class="counters" id="feat-meters"></div>
-    <div class="grid2">
-      <div><label class="f" for="feat-credits">Feature credits</label><input type="number" id="feat-credits" inputmode="decimal" min="0" step="any" value="0"></div>
-      <div><label class="f" for="feat-dollars">or credits in $</label><input type="number" id="feat-dollars" inputmode="decimal" min="0" step="any" value=""></div>
-    </div>
-    <div class="calc" id="feat-calc"></div>
-    <div class="btns"><button class="btn pri" id="btn-feat-save">Save feature &amp; celebrate</button></div>
+    <div class="sheetfoot"><button class="btn pri" id="btn-feat-save">Save feature &amp; celebrate</button></div>
   </div>
 </div>
 
@@ -803,7 +910,7 @@ const GAMES = {
     counters: ['hats', 'saws'],
     features: ['Free Spins (Hats)', 'Buzz Saw', 'Super Wheel', 'Palaces Feature', 'Custom'],
     houseNote: 'Village / house feature with straw, wood, mansion and palace tiles. House tiles scale with total bet; meters pay the tagged amount for the active denom.',
-    tagNote: 'Lots of Puff tags. Values you reported are badged “Reported”; other cells are placeholders — set them from the glass.',
+    tagNote: 'Values you reported are badged Reported; empty cells are placeholders — tap any cell to set from the casino glass.',
     leaveBands: [
       { name: 'Low', mult: '~4–15×', range: [30, 112.5] },
       { name: 'Low-mid', mult: '~39–46×', range: [292.5, 345] },
@@ -821,7 +928,7 @@ const GAMES = {
     counters: ['hats', 'saws'],
     features: ['Free Spins (Hats)', 'Buzz Saw', 'Mega Hat', 'Mansions Feature', 'Wheel Feature', 'Custom'],
     houseNote: 'Houses reset after each bonus — no carry-over between bonuses or players. House frames: straw, wood, mansion (palace is not part of the base More Puff house set).',
-    tagNote: 'Set from glass (separate from Lots of Puff). More Puff keeps its own meter tags.',
+    tagNote: 'Set from glass (separate from Lots of Puff). Empty cells are placeholders — tap any cell to enter the amount from the casino glass.',
     leaveBands: null, dead: null,
     defaultTags: emptyTags
   }
@@ -1113,7 +1220,7 @@ function summarize(ss) {
 
 /* UI: rendering for header, status, tiers, run, tags, info, sheets */
 'use strict';
-let curTab = 'tiers';
+let curTab = 'run';
 let tplAll = false;
 let editing = null; // working copy of strategy in tier builder
 
@@ -1142,8 +1249,16 @@ function showTab(t) {
 
 /* ---------- status bar ---------- */
 function renderStatus() {
-  $('status').classList.toggle('compact', curTab === 'tags');
   const ss = sess();
+  const cross = !!ss && ss.game !== S.game;
+  const full = curTab === 'run' && !!ss && !cross;
+  $('status').classList.toggle('compact', !full);
+  $('status').classList.toggle('cross', cross);
+  const xg = $('st-xgame'); xg.hidden = !cross;
+  if (cross) {
+    $('st-xgame-txt').textContent = GAMES[ss.game].short + ' session active in background';
+    $('st-xgame-back').onclick = () => { setGame(ss.game); showTab('run'); };
+  }
   qa('.seg [data-game]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.game === S.game)));
   document.documentElement.setAttribute('data-game', S.game);
   $('st-game').textContent = G().short + (G().home ? ' · home' : '');
@@ -1161,7 +1276,7 @@ function renderStatus() {
   $('st-bank').textContent = fmt(ss.bankC);
   const d = ss.bankC - ss.startC;
   $('st-delta').textContent = fmtSigned(d); $('st-delta').className = 'chip delta num money ' + (d > 0 ? 'pos' : d < 0 ? 'neg' : '');
-  $('st-game').textContent = GAMES[ss.game].short + ' session';
+  $('st-game').textContent = cross ? G().short + (G().home ? ' · home' : '') : GAMES[ss.game].short + ' session';
   const t = curTier(ss);
   const done = tierSpinsDone(ss, ss.tierIdx);
   $('st-tier').innerHTML = '<span class="rolab">Tier spins</span> Tier ' + (ss.tierIdx + 1) + ' of ' + ss.tiers.length + ' · <span class="money">' + fmt(tierBetC(t)) + '</span>/spin' + (ss.ended ? ' · ended' : '');
@@ -1434,7 +1549,7 @@ function syncWalkSheet() {
     '<div class="kpigrid" id="walk-kpis">' +
     kpi('Tier Spend', fmt(ts.spent)) + kpi('Tier Won', fmt(ts.won)) + kpi('Tier Net', fmtSigned(ts.net), ts.net < 0 ? 'neg' : ts.net > 0 ? 'pos' : '') +
     kpi('Tier Spins', ts.spins + ' / ' + t.spins) +
-    (ss.game === 'lots' ? kpi('Chair Streak', ds + ' since feature', ds >= 83 ? 'neg' : ds >= 60 ? 'warnk' : '') : kpi('Blank Stretch', String(ts.blank))) +
+    (ss.game === 'lots' ? kpi('Chair Streak', ds + (ds === 1 ? ' spin' : ' spins'), ds >= 83 ? 'neg' : ds >= 60 ? 'warnk' : '') : kpi('Blank Stretch', ts.blank + (ts.blank === 1 ? ' spin' : ' spins'))) +
     kpi('Bankroll', fmt(ss.bankC)) + '</div>' +
     '<div class="walkacts"><button class="btn walkaway" id="lk-walk">Walk away &amp; end session</button>' +
     (ss.tierIdx < ss.tiers.length - 1 ? '<button class="btn" id="lk-next">Move to next tier</button>' : '') +
@@ -1480,11 +1595,13 @@ function openFeature() {
   $('feat-chips').innerHTML = g.features.map((f) => '<button data-feat="' + esc(f) + '" aria-pressed="false">' + esc(f) + '</button>').join('');
   qa('[data-feat]').forEach((b) => b.onclick = () => { F.feature = b.dataset.feat; qa('[data-feat]').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
   const keys = g.houses.concat(g.counters);
-  $('feat-houses').innerHTML = keys.map((k) => counterHTML('h', k, HOUSE_LABEL[k], k === 'palace' || k === 'mansion' || k === 'straw' || k === 'wood' ? '<svg width="26" height="30" aria-hidden="true"><use href="#h-' + k + '"/></svg>' : '')).join('') +
+  $('feat-houses').innerHTML = keys.map((k) => '<div class="hcell"><div class="hlab">' + (['straw', 'wood', 'mansion', 'palace'].includes(k) ? '<svg width="20" height="23" aria-hidden="true"><use href="#h-' + k + '"/></svg>' : '') + '<span>' + HOUSE_LABEL[k] + '</span></div><div class="stp"><button data-h="' + k + '" data-d="-1" aria-label="Fewer ' + HOUSE_LABEL[k] + '">−</button><output id="cnt-h-' + k + '">0</output><button data-h="' + k + '" data-d="1" aria-label="More ' + HOUSE_LABEL[k] + '">+</button></div></div>').join('') +
     (g.id === 'more' ? '<p class="note">Palace: N/A on base More Puff.</p>' : '');
   $('feat-meters').innerHTML = METERS.map((m) => {
     const tag = S.tags[ss.game][t.denom][m];
-    return '<div class="counter meter meterrow"><div class="lab"><span>' + METER_LABEL[m] + '<small class="mv">' + (tag.c > 0 ? fmt(tag.c) : 'tag not set') + ' @ ' + t.denom + '¢</small><button class="linkbtn" data-edit-tag="' + m + '">Edit tag</button></span></div>' +
+    return '<div class="mcell meter" data-meter="' + m + '"><div class="mtop"><b>' + METER_LABEL[m] + '</b>' +
+      (tag.c > 0 ? '<span class="mv">' + fmt(tag.c) + '</span>' : '<button class="linkbtn settag" data-edit-tag="' + m + '">Set tag</button>') +
+      (tag.c > 0 ? '<button class="linkbtn editmini" data-edit-tag="' + m + '" aria-label="Edit ' + METER_LABEL[m] + ' tag">edit</button>' : '') + '</div>' +
       '<div class="stp"><button data-m="' + m + '" data-d="-1" aria-label="Fewer ' + METER_LABEL[m] + '">−</button><output id="cnt-m-' + m + '">0</output><button data-m="' + m + '" data-d="1" aria-label="More ' + METER_LABEL[m] + '">+</button></div></div>';
   }).join('');
   $('house-vals').innerHTML = g.houses.map((k) => '<div class="counter"><div class="lab">' + HOUSE_LABEL[k] + ' tile value</div><input type="number" inputmode="decimal" min="0" step="any" data-hv="' + k + '" value="' + (S.houseVals[ss.game][k] || 0) + '" aria-label="' + HOUSE_LABEL[k] + ' tile value × bet"></div>').join('');
@@ -1555,8 +1672,8 @@ function renderTags() {
   for (const dn of DENOMS) {
     h += '<tr><td>' + dn + '¢</td>' + METERS.map((m) => {
       const tag = S.tags[g.id][dn][m];
-      const badge = tag.src === 'reported' ? '<span class="tag rep">Reported</span>' : tag.src === 'edited' ? '<span class="tag ok">Edited</span>' : '<span class="tag ex">' + (g.id === 'lots' ? 'Example / Edit from glass' : 'Set from glass') + '</span>';
-      return '<td class="cell"><input type="number" inputmode="decimal" min="0" step="0.01" data-tag-dn="' + dn + '" data-tag-m="' + m + '" value="' + (tag.c ? (tag.c / 100).toFixed(2) : '') + '" placeholder="$0" aria-label="' + dn + '¢ ' + METER_LABEL[m] + ' tag dollars">' + badge + '</td>';
+      const badge = tag.src === 'reported' ? '<span class="tag rep">Reported</span>' : tag.src === 'edited' ? '<span class="cust">Custom</span>' : '';
+      return '<td class="cell"><input type="number" inputmode="decimal" min="0" step="0.01" data-tag-dn="' + dn + '" data-tag-m="' + m + '" value="' + (tag.c ? (tag.c / 100).toFixed(2) : '') + '" placeholder="Set" aria-label="' + dn + '¢ ' + METER_LABEL[m] + ' tag dollars">' + badge + '</td>';
     }).join('') + '</tr>';
   }
   $('tags-table').innerHTML = h;
@@ -1598,9 +1715,9 @@ function renderLog() {
     const m = summarize(ss);
     $('log-scope').innerHTML = '<b>' + esc(ss.strategyName) + '</b> · ' + esc(GAMES[ss.game].name) + ' · ' + new Date(ss.startedAt).toLocaleString() + (ss.ended ? ' · ended' : ' · in progress') + (logView ? ' <button class="linkbtn" id="log-back">Show current</button>' : '');
     if ($('log-back')) $('log-back').onclick = () => { logView = null; renderLog(); };
-    stats.innerHTML = [['Total coin-in', fmt(m.coinInC)], ['Total won', fmt(m.wonC)], ['Net', fmtSigned(m.netC)], ['Spins', m.spins], ['Features', m.features], ['Bankroll', fmt(m.endC)],
+    stats.innerHTML = [['Total coin-in', fmt(m.coinInC)], ['Total won', fmt(m.wonC)], ['Net', fmtSigned(m.netC), m.netC > 0 ? 'pos' : m.netC < 0 ? 'neg' : ''], ['Spins', m.spins], ['Features', m.features], ['Bankroll', fmt(m.endC)],
       ['Longest blank (no win)', m.longestNoWin], ['Longest blank (no feature)', m.longestNoFeature], ['Start', fmt(m.startC)]]
-      .map((x) => '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
+      .map((x) => '<div><b' + (x[2] ? ' class="' + x[2] + '"' : '') + '>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
     $('log-fbt').innerHTML = '<table class="leaveb"><tr><th>Tier</th><th>Bet</th><th>Spins</th><th>Features</th><th>Feature wins</th><th>Best ×</th></tr>' +
       m.byTier.map((b) => '<tr><td>' + b.tier + (b.recovered ? ' ✓' : '') + '</td><td>' + fmt(b.betC) + '</td><td>' + b.spins + '</td><td>' + b.features + '</td><td>' + fmt(b.featureWinC) + '</td><td>' + (b.bestMult ? fmtX(b.bestMult) : '—') + '</td></tr>').join('') + '</table><p class="small">✓ = a feature recovered that tier’s cost.</p>';
     $('log-comp').innerHTML = '<p class="note num">Stop rules hit: ' + m.locks + ' · compliant decisions (walked / moved tier): ' + m.compliant + ' · overrides (non-compliant): ' + m.overrides + '</p>' +
@@ -1688,7 +1805,7 @@ function celebrate(e, ss) {
   cele.className = 'cele lvl' + lvl; cele.dataset.level = String(lvl); cele.hidden = false;
   $('cele-name').textContent = (e.feature || 'Feature') + ' · ' + g.short;
   const counts = e.counts || {};
-  $('cele-houses').innerHTML = g.houses.map((k) => '<div class="h" data-house="' + k + '"><svg aria-hidden="true"><use href="#h-' + k + '"/></svg><span>' + HOUSE_LABEL[k] + '</span><em>×' + (counts[k] || 0) + '</em></div>').join('');
+  $('cele-houses').innerHTML = g.houses.map((k) => '<div class="h' + ((counts[k] || 0) > 0 ? ' won' : ' zero') + '" data-house="' + k + '" data-count="' + (counts[k] || 0) + '"><svg aria-hidden="true"><use href="#h-' + k + '"/></svg><span>' + HOUSE_LABEL[k] + '</span><em>×' + (counts[k] || 0) + '</em></div>').join('');
   celeTimers.forEach(clearTimeout); celeTimers = [];
   const hs = qa('#cele-houses .h');
   hs.forEach((h, i) => celeTimers.push(setTimeout(() => h.classList.add('show'), reduced() ? 0 : 250 + i * (lvl === 2 ? 380 : 300))));

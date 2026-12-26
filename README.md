@@ -31,7 +31,7 @@ The status card shows **Tier spins** (with the walk-stop notch) and, on Lots of 
 4. Enter each dollar amount in the matching denomination column. Changes save automatically.
 5. Repeat for every denomination you play. **Reset game tags** restores that game's starting values only.
 
-Starting Lots of Puff tags are the values Richard reported, badged **Reported**: **1¢ Minor $50**, **2¢ Minor $100**, **5¢ Minor $500**, **25¢ Mini $250**. Every other Lots of Puff cell is a placeholder labelled "Example / Edit from glass". More Puff tags all start empty, labelled "Set from glass", and are never copied from Lots of Puff. A meter pays the tagged dollar amount for the active game and denomination.
+Starting Lots of Puff tags are the values Richard reported, badged **Reported**: **1¢ Minor $50**, **2¢ Minor $100**, **5¢ Minor $500**, **25¢ Mini $250**. Every other Lots of Puff cell is a placeholder shown as a subtle "Set" placeholder. More Puff tags all start empty, labelled "Set from glass", and are never copied from Lots of Puff. A meter pays the tagged dollar amount for the active game and denomination.
 
 ## Two games, modeled separately
 **Huff n' Lots of Puff (home title)**
@@ -58,3 +58,14 @@ Total win = feature credits × denomination + meters hit × tagged amount. The m
 
 ## Privacy and disclaimer
 Everything stays in your browser's LocalStorage. Nothing is uploaded. **Study and logging tool only, not real-money gambling.** If gambling stops being fun, call or text **1-800-GAMBLER**.
+
+
+## UI/UX audit update
+
+- The app opens on the **Run** tab, and the tab bar order is **Run | Tiers | Tags | Log | Info**.
+- Outside an active Run session (and on Tiers, Tags, Log and Info) the status card collapses to a one-line bankroll strip.
+- If a session is running on the other game, a compact banner says e.g. "Lots of Puff session active in background" with a **Switch back** button; the other game's tier/chair bars are not shown.
+- The WALK decision sheet uses a 2-column tile grid; the chair tile reads "12 spins".
+- The feature calculator puts feature chips and the credits / dollar inputs at the top, meters in a 2×2 grid, houses and symbols in a 2-column grid, and shows **Total win** in gold (dark) or green (light).
+- **Preview celebration** lives on the **Info** tab. **End session** is a quiet outline button.
+- In the celebration, houses with ×0 are dimmed and houses you hit are highlighted.
